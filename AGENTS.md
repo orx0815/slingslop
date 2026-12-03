@@ -15,6 +15,7 @@ content-packages/     ← Sample content (VLT zips) + 'complete' container packa
 launcher/             ← Feature-model launcher, Docker image, integration tests
 devops/               ← CONGA config generator + Production Ansible deployment (single-VPS, GitOps-ready) + local docker-compose sandbox
 docs/
+  codebase-tour.md    ← High-level tour for new contributors
   agent-skills/       ← Executable agent skill files (invoke via VS Code Copilot)
   editing-patterns.md ← Component editing supertypes and contracts
 ```
@@ -77,6 +78,7 @@ Some modules have their own `AGENTS.md` with module-specific context:
 
 | Document | Description |
 |---|---|
+| `docs/codebase-tour.md` | High-level tour for new contributors: structure, request/edit flows, conventions, where to start |
 | `docs/editing-patterns.md` | Editing supertypes, component contract, new-component checklist |
 | `docs/composite-nodestore.md` | Composite NodeStore: immutable `/apps`+`/libs` from image, mutable content in volume |
 | `devops/webcache.md` | Webcache config: three cache engines (apache/nginx/varnish) + per-app cache & security knobs |
