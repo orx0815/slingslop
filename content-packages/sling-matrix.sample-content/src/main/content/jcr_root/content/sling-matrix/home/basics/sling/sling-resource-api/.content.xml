@@ -4,6 +4,7 @@
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
         jcr:primaryType="nt:unstructured"
+        jcr:description="Reading, traversing, and modifying resources cleanly with ResourceResolver and ValueMap."
         jcr:title="Sling Resource API"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

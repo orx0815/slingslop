@@ -4,6 +4,7 @@
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
         jcr:primaryType="nt:unstructured"
+        jcr:description="Nodes, properties, workspaces, and why JCR sits between a filesystem and a relational database."
         jcr:title="JCR Introduction"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

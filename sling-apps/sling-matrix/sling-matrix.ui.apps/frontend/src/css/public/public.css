@@ -11,6 +11,7 @@
 @import './08-styleguide.css';
 @import './09-animations.css';
 @import './10-feature-image.css';
+@import './11-story-nav.css';
 
 /* Syntax highlighting theme - Matrix-inspired dark theme */
 @import 'highlight.js/styles/tokyo-night-dark.css';

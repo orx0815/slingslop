@@ -84,23 +84,31 @@
   transition: all var(--transition-slow);
 }
 
-/* Position items in a circle (4 items - right semicircle). Direct-child
-   combinator matters here: nested ".nav-item" lis inside a ".nav-submenu"
-   (level 2/3) must NOT be pulled into this absolute bubble layout. */
+/* Position items in a right semicircle (up to 6 items: -90° to +90°).
+   Direct-child combinator matters here: nested ".nav-item" lis inside a
+   ".nav-submenu" (level 2/3) must NOT be pulled into this absolute bubble layout. */
 .nav-level-1.nav-open > .nav-item:nth-child(1) {
-  transform: translate(120px, 0);
+  transform: translate(0, -120px);
 }
 
 .nav-level-1.nav-open > .nav-item:nth-child(2) {
-  transform: translate(85px, 85px);
-}
-
-.nav-level-1.nav-open > .nav-item:nth-child(3) {
   transform: translate(85px, -85px);
 }
 
+.nav-level-1.nav-open > .nav-item:nth-child(3) {
+  transform: translate(120px, 0);
+}
+
 .nav-level-1.nav-open > .nav-item:nth-child(4) {
-  transform: translate(0, -120px);
+  transform: translate(85px, 85px);
+}
+
+.nav-level-1.nav-open > .nav-item:nth-child(5) {
+  transform: translate(0, 120px);
+}
+
+.nav-level-1.nav-open > .nav-item:nth-child(6) {
+  transform: translate(120px, 120px);
 }
 
 .nav-item-link {

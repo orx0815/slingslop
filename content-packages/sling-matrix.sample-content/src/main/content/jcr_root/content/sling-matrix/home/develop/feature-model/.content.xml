@@ -4,6 +4,7 @@
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
         jcr:primaryType="nt:unstructured"
+        jcr:description="Declarative JSON features that compose bundles, configs, and content packages into a runnable launcher."
         jcr:title="Sling Feature Model"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main
