@@ -230,19 +230,41 @@ mvn install wcmio-content-package:install
 mvn -Pfast cq:install
 ```  
 
-### File System Resource Provider
-When working on an **application content project** ( html/css/js/sightly/jsp/freemarker/thymeleaf ) the fastest is to mount the local filesystem directly into JCR:
+### File System Resource Provider (fast loop)
+When working on an **application content project** ( html/css/js/sightly/jsp/freemarker/thymeleaf ) the fastest is to mount the local filesystem directly into JCR **and** run the esbuild file watcher alongside — so *any* file change shows up on a plain browser reload, no Maven build in between:
 
 ```bash
+# Terminal 1: mount the local content tree into the running Sling
+# (run inside the app's ui.apps module)
+cd sling-apps/zengarden/zengarden.ui.apps
 mvn sling:fsmount
-```  
 
-That way you can save a file inside your IDE and immediately reload your browser.  
-When done, you should unmount again:  
-
-```bash
-mvn sling:fsmount
+# Terminal 2: rebuild the JS/CSS bundles on every save
+# (node_modules must exist — a prior `mvn install` or `npm install` provides it)
+cd sling-apps/zengarden/zengarden.ui.apps/frontend
+npm run watch
 ```
+
+That way you can save a file inside your IDE and immediately reload your browser:
+
+- HTL / CSS / plain-JS files under `src/main/content/` are served straight from the mounted tree,
+- TS/CSS sources under `frontend/src/` are re-bundled by the watcher into that same tree.
+
+The rebuilt dev bundles carry **inline source maps** — open DevTools → Sources and
+you can inspect (and live-tweak) the original `.ts` files and CSS partials under
+`frontend/src/` instead of reading minified bundles.
+
+> **Note:** `npm run watch` only rebuilds the **unminified** bundles, so open the
+> page with the `.noMinLibs` selector (e.g. `home.noMinLibs.html`) to load them.
+> The per-app frontend READMEs have the full details, e.g.
+> `sling-apps/zengarden/zengarden.ui.apps/frontend/FRONTEND_README.md`.
+
+When done, you should unmount again:
+
+```bash
+mvn sling:fsunmount
+```
+
 followed by `cq:install` to have a "normal" state in JCR.
 
 ---

@@ -1,0 +1,14 @@
+<sly data-sly-use.trail="org.motorbrot.slingmatrix.slingmodels.StoryTrailModel">
+<nav class="story-breadcrumbs" aria-label="Breadcrumb" data-sly-test="${trail.hasBreadcrumbs}">
+  <ol class="story-breadcrumbs__list">
+    <li class="story-breadcrumbs__item" data-sly-repeat.crumb="${trail.breadcrumbs}">
+      <a class="story-breadcrumbs__link"
+         data-sly-test="${!crumb.current && crumb.url}"
+         href="${crumb.url}">${crumb.title}</a>
+      <span class="story-breadcrumbs__current"
+            data-sly-test="${crumb.current || !crumb.url}"
+            aria-current="page">${crumb.title}</span>
+    </li>
+  </ol>
+</nav>
+</sly>

@@ -1,0 +1,33 @@
+<!--/*
+  Topic Cards — renders a Matrix-styled grid of cards pointing to child pages
+  (mode="children") or curated paths (mode="curated"). Titles, descriptions and
+  badges are pulled live from each target page's JCR properties.
+*/-->
+<section class="topic-cards"
+         data-sly-use.auth="org.motorbrot.slingmatrix.slingmodels.UserIsLoggedIn"
+         data-sly-use.model="org.motorbrot.slingmatrix.slingmodels.TopicCardsModel"
+         data-sly-set.editPath="${resource.path}.edit-form.html"
+         data-zen-editable="true"
+         data-sly-attribute.hx-get="${auth.loggedIn ? editPath : false}"
+         data-sly-attribute.hx-trigger="${auth.loggedIn ? 'click' : false}"
+         data-sly-attribute.hx-swap="${auth.loggedIn ? 'outerMorph' : false}">
+  <header class="topic-cards__header" data-sly-test="${model.headline || model.intro}">
+    <h2 class="topic-cards__headline" data-sly-test="${model.headline}">${model.headline}</h2>
+    <p class="topic-cards__intro" data-sly-test="${model.intro}">${model.intro}</p>
+  </header>
+
+  <div class="topic-cards__grid topic-cards__grid--cols-${model.columns}" data-sly-test="${!model.empty}">
+    <a class="topic-card" data-sly-repeat.card="${model.cards}" href="${card.url}">
+      <div class="topic-card__top">
+        <span class="topic-card__badge" data-sly-test="${card.badge}">${card.badge}</span>
+      </div>
+      <h3 class="topic-card__title">${card.title}</h3>
+      <p class="topic-card__desc" data-sly-test="${card.description}">${card.description}</p>
+      <span class="topic-card__cta">${card.actionLabel} →</span>
+    </a>
+  </div>
+
+  <p class="topic-cards__empty" data-sly-test="${model.empty && auth.loggedIn}">
+    No topic cards resolved. Click to configure source or curated paths.
+  </p>
+</section>

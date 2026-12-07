@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="sling:Folder"
+    sling:resourceType="sling-matrix/pages/page">
+    <jcr:content
+        jcr:description="From a 3-line CONGA tenant YAML and local Docker Compose sandbox to single-VPS production with Traefik, Webcache, Ansible, and Grafana."
+        jcr:primaryType="nt:unstructured"
+        jcr:title="DevOps &amp; Ansible PoC"
+        navTag="DevOps PoC"
+        sling:resourceType="sling-matrix/pages/contentpage">
+        <main
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="sling-matrix/components/parsys"
+            allowedComponents="[code-block,collapsible-text,feature-image,slide-headline,text-block,topic-cards]">
+            <headline_1
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/slide-headline"
+                headline="Single-VPS Production Without Kubernetes"/>
+            <text_1
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/text-block"
+                text="&lt;p&gt;The &lt;code&gt;devops/&lt;/code&gt; folder is a complete, GitOps-ready deployment proof of concept targeting a single low-cost VPS (Hetzner CX22/CPX21 or similar). No Swarm, no Kubernetes — just Docker, &lt;strong&gt;Traefik&lt;/strong&gt; (TLS + ACME), a caching reverse proxy (&lt;strong&gt;Apache / Nginx / Varnish&lt;/strong&gt;), &lt;strong&gt;Ansible&lt;/strong&gt; playbooks, and &lt;strong&gt;Prometheus + Loki + Grafana&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;At runtime, Sling uses a &lt;strong&gt;Composite NodeStore&lt;/strong&gt;: &lt;code&gt;/apps&lt;/code&gt; and &lt;code&gt;/libs&lt;/code&gt; are baked read-only into the immutable Docker image while &lt;code&gt;/content&lt;/code&gt; lives in a persisted Docker volume. Deploying a new release swaps the code layer cleanly without touching live content.&lt;/p&gt;"/>
+            <code_1
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/code-block"
+                code="Internet (:80/:443) → Traefik (TLS + basicAuth gate)&#xa; ├─ www.&lt;DOMAIN&gt;      → webcache (Apache/Nginx/Varnish) → slingslop&#xa; ├─ editor.&lt;DOMAIN&gt;   → (gated)                         → slingslop&#xa; └─ grafana/logs      → (ipAllowList)                   → Prometheus + Loki"
+                language="text"/>
+            <headline_2
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/slide-headline"
+                headline="CONGA: 3 Lines of YAML Per App"/>
+            <text_2
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/text-block"
+                text="&lt;p&gt;&lt;strong&gt;CONGA&lt;/strong&gt; (Handlebars-based config generator in &lt;code&gt;devops/conga/&lt;/code&gt;) eliminates copy-pasted vhost and routing boilerplate. Declare a new tenant in &lt;code&gt;environments/*.yaml&lt;/code&gt; and CONGA generates the matching Traefik router, caching web proxy vhost, and Sling &lt;code&gt;/etc/map&lt;/code&gt; short-URL rules automatically.&lt;/p&gt;"/>
+            <headline_3
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/slide-headline"
+                headline="Try the Local Webcache Sandbox"/>
+            <text_3
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/text-block"
+                text="&lt;p&gt;Before touching a VPS, you can run the exact same CONGA-generated Apache webcache + Sling stack on your laptop with Docker Compose:&lt;/p&gt;"/>
+            <code_2
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/code-block"
+                code="# 1. Generate the webcache config with CONGA&#xa;mvn -pl devops/conga -am -DskipTests clean package&#xa;&#xa;# 2. Build and start Sling + Apache webcache&#xa;docker compose -f devops/docker-compose.yml up --build&#xa;&#xa;# 3. Add www.slingslop.local &amp; zengarden.slingslop.local to /etc/hosts&#xa;#    then open http://www.slingslop.local/"
+                language="bash"/>
+        </main>
+    </jcr:content>
+</jcr:root>

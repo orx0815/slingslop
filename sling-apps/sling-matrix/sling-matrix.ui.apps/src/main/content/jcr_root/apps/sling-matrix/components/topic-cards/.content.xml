@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:description="Card grid linking to child pages or curated story tracks"
+    jcr:primaryType="sling:Folder"
+    jcr:title="Topic Cards"
+    sling:resourceSuperType="sling-matrix/components/editable-component-modal"/>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="sling:Folder"
+    sling:resourceType="sling-matrix/pages/page">
+    <jcr:content
+        jcr:description="Scaffold a complete Sling app in one guided conversation — turning any frontend, backend, or devops engineer into a full-stack builder."
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Agent Smith Quickstart"
+        navTag="Quickstart"
+        sling:resourceType="sling-matrix/pages/contentpage">
+        <main
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="sling-matrix/components/parsys"
+            allowedComponents="[code-block,collapsible-text,feature-image,slide-headline,text-block,topic-cards]">
+            <headline_1
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/slide-headline"
+                headline="Meet Agent Smith — Full-Stack in One Conversation"/>
+            <text_1
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/text-block"
+                text="&lt;p&gt;Normally, starting a Sling app from scratch means wiring Maven POMs, OSGi bundles, FileVault filters, HTL page delegation, an esbuild frontend pipeline, OKLCH CSS tokens, and sample content. That's a lot of ceremony before you see your first pixel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Agent Smith&lt;/strong&gt; is an executable AI agent skill shipped right inside this repository (&lt;code&gt;docs/agent-skills/create-Sling-app-with-Agent_Smith.md&lt;/code&gt;). Whether you're a &lt;strong&gt;frontend dev&lt;/strong&gt; who has never touched OSGi, an &lt;strong&gt;AEM/Java backend dev&lt;/strong&gt; who dreads CSS, or a &lt;strong&gt;DevOps engineer&lt;/strong&gt; spinning up a PoC — Smith turns you into a full-stack Sling builder.&lt;/p&gt;&lt;p&gt;In fact, &lt;strong&gt;Sling Matrix itself was scaffolded by Agent Smith.&lt;/strong&gt;&lt;/p&gt;"/>
+            <headline_2
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/slide-headline"
+                headline="How the Conversation Works"/>
+            <text_2
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/text-block"
+                text="&lt;p&gt;Point your coding agent at the skill file and answer a handful of quick, numbered questions (or type &lt;em&gt;&amp;ldquo;surprise me&amp;rdquo;&lt;/em&gt; and let Smith decide):&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;strong&gt;Project identity&lt;/strong&gt; — project name, Maven coordinates, Java package, JCR &lt;code&gt;/apps&lt;/code&gt; and &lt;code&gt;/content&lt;/code&gt; paths (all derived automatically from your project name).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Design &amp;amp; mood&lt;/strong&gt; — site type (docs, portfolio, blog, dashboard), aesthetic &amp;amp; OKLCH colour palette, navigation style, and whether you want zen-editable Tiptap inline editing.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Full scaffolding &amp;amp; validation&lt;/strong&gt; — Smith generates &lt;code&gt;*.core&lt;/code&gt;, &lt;code&gt;*.ui.apps&lt;/code&gt; (with esbuild + CSS-first tokens), &lt;code&gt;*.sample-content&lt;/code&gt;, wires them into &lt;code&gt;content-packages/complete&lt;/code&gt; and &lt;code&gt;launcher/pom.xml&lt;/code&gt;, and verifies the Maven build.&lt;/li&gt;&lt;/ol&gt;"/>
+            <code_1
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/code-block"
+                code="# 1. Invoke the skill in your coding agent:&#xa;Read docs/agent-skills/create-Sling-app-with-Agent_Smith.md and let's build a new Sling app.&#xa;&#xa;# 2. Build the newly scaffolded mono-repo:&#xa;mvn clean install -DskipITs&#xa;&#xa;# 3. Boot Sling locally and install sample content:&#xa;cd launcher &amp;&amp; ./launch.sh&#xa;./install-sample-content-local.sh"
+                language="bash"/>
+            <headline_3
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/slide-headline"
+                headline="What You Get Out of the Box"/>
+            <text_3
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="sling-matrix/components/text-block"
+                text="&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Clean separation of concerns&lt;/strong&gt; — independent Maven coordinates and namespace (zero lock-in to &lt;code&gt;slingslop&lt;/code&gt;).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Modern CSS-first frontend&lt;/strong&gt; — OKLCH colour system derived from 2 base hues, esbuild TypeScript bundler, and &lt;code&gt;.noMinLibs&lt;/code&gt; live-reload workflow.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Optional Zen-Editable CMS&lt;/strong&gt; — HTMX + Tiptap inline editing wired via reusable component supertypes.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Production-ready wiring&lt;/strong&gt; — add a 3-line CONGA tenant in &lt;code&gt;devops/conga&lt;/code&gt; to get a caching web proxy, Traefik router, and short URLs.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Curious how the frontend or deployment pieces work under the hood? Explore &lt;a href=&quot;../../develop/frontend-build.html&quot;&gt;&lt;strong&gt;Frontend Build &amp;amp; CSS-First&lt;/strong&gt;&lt;/a&gt; or &lt;a href=&quot;../../launch/ansible-poc.html&quot;&gt;&lt;strong&gt;DevOps &amp;amp; Ansible PoC&lt;/strong&gt;&lt;/a&gt;.&lt;/p&gt;"/>
+        </main>
+    </jcr:content>
+</jcr:root>
