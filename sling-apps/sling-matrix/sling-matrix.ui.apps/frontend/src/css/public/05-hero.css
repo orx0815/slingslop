@@ -14,12 +14,15 @@
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   text-align: center;
   padding: var(--space-2xl);
   /* flex: 1 fills the right column; align-self centres within it */
   flex: 1;
   align-self: center;
+  /* Keep text visually in front of the 3D fractal while letting pointer events
+     pass through to the fractal canvas and the editable .hero wrapper. */
+  pointer-events: none;
 }
 
 .hero h1 {
@@ -47,15 +50,21 @@
 }
 
 .hero .hero-subtitle {
-  /* Bold, slightly-darker secondary fill with a green outline (matches title). */
+  /* Crisp high-contrast light fill with a dark outline and soft shadow so the
+     subline stays effortlessly readable over both dark rain and bright 3D patches. */
   font-size: var(--font-size-xl);
-  font-weight: 700;
-  color: oklch(0.42 0.13 var(--hue-secondary));
-  -webkit-text-stroke: 3px var(--color-primary);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-white);
+  -webkit-text-stroke: 4px var(--color-black);
   paint-order: stroke fill;
+  text-shadow: 0 2px 12px oklch(0.08 0.01 var(--hue-primary) / 0.95),
+               0 0 18px oklch(0.75 0.25 var(--hue-primary) / 0.25);
+  text-wrap: balance;
 }
 
 .hero-cta {
+  pointer-events: auto;
   display: inline-block;
   padding: var(--space-md) var(--space-xl);
   background: var(--color-primary);
@@ -137,7 +146,8 @@
   /* Square: width = height of the hero section */
   height: 100%;
   aspect-ratio: 1 / 1;
-  /* In front of hero-content (z-index: 2) so the fractal receives pointer events */
+  /* Behind hero-content (z-index: 4, pointer-events: none) so text stays readable
+     while the fractal still receives pointer events. */
   z-index: 3;
   pointer-events: auto;
   cursor: grab;
