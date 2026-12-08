@@ -4,6 +4,7 @@
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
         jcr:primaryType="nt:unstructured"
+        jcr:description="Day-2 operations: Felix Web Console, Oak compaction, backups, and Composite NodeStores."
         jcr:title="Running Sling in Production"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

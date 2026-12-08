@@ -4,6 +4,7 @@
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
         jcr:primaryType="nt:unstructured"
+        jcr:description="Resource types, selectors, extensions, and supertype inheritance in Sling's script resolver."
         jcr:title="Sling Components and Script Resolution"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

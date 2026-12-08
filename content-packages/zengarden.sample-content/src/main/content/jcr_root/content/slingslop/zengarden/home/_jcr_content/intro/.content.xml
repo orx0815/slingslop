@@ -5,11 +5,11 @@
         jcr:primaryType="nt:unstructured"
         sling:resourceType="slingslop/zengarden/components/intro/banner"
         title="Slingslop"
-        subtitle="Sling Composum Peregrine"/>
+        subtitle="Apache Sling + HTMX Apps"/>
     <summary
         jcr:primaryType="nt:unstructured"
         sling:resourceType="slingslop/zengarden/components/intro/summary"
-        text="&lt;p>A demonstration of what can be accomplished with &lt;a href=&quot;https://sling.apache.org&quot; target=&quot;_blank&quot;>Apache Sling™&lt;/a>. This example is a silly reverse &lt;a href=&quot;https://csszengarden.com&quot; target=&quot;_blank&quot;>CSS Zen Garden&lt;/a>.&lt;/p> &lt;p>See also &lt;a href=&quot;https://slimpo.motorbrot.org&quot;>Composum&lt;/a> and &lt;a href=&quot;https://sligrine.motorbrot.org&quot;>Peregrine&lt;/a>, two CMS on same microservice.&lt;/p>"/>
+        text="&lt;p>A demonstration of what can be accomplished with &lt;a href=&quot;https://sling.apache.org&quot; target=&quot;_blank&quot;>Apache Sling™&lt;/a>. This example is a silly reverse&#160;&lt;a href=&quot;https://csszengarden.com&quot; target=&quot;_blank&quot;>CSS Zen Garden&lt;/a>.&lt;/p> &lt;p>See also &lt;a href=&quot;https://www.motorbrot.org/&quot;>Sling Matrix&lt;/a> and &lt;a href=&quot;https://ratml.motorbrot.org/&quot;>RATML&lt;/a>, two apps on the same Sling.&lt;/p>"/>
     <preamble
         jcr:primaryType="nt:unstructured"
         sling:resourceType="slingslop/zengarden/components/intro/preamble"

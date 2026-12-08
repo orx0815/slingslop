@@ -4,6 +4,7 @@
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
         jcr:primaryType="nt:unstructured"
+        jcr:description="Fast unit tests for OSGi services and configurations using osgi-mock."
         jcr:title="Unit Testing with OSGi"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

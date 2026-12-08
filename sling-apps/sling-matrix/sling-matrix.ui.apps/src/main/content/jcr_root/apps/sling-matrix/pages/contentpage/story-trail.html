@@ -1,0 +1,25 @@
+<sly data-sly-use.trail="org.motorbrot.slingmatrix.slingmodels.StoryTrailModel">
+<nav class="story-trail" aria-label="Story navigation" data-sly-test="${trail.hasTrail}">
+  <div class="story-trail__slot story-trail__slot--prev">
+    <a class="story-trail__link" data-sly-test="${trail.previous}" href="${trail.previous.url}">
+      <span class="story-trail__kicker">← Previous</span>
+      <span class="story-trail__title">${trail.previous.title}</span>
+    </a>
+  </div>
+
+  <div class="story-trail__slot story-trail__slot--up">
+    <a class="story-trail__up" data-sly-test="${trail.parent}" href="${trail.parent.url}">
+      <span class="story-trail__kicker">↑ Up to</span>
+      <span class="story-trail__title">${trail.parent.title}</span>
+    </a>
+    <span class="story-trail__pos" data-sly-test="${trail.positionLabel}">${trail.positionLabel}</span>
+  </div>
+
+  <div class="story-trail__slot story-trail__slot--next">
+    <a class="story-trail__link story-trail__link--next" data-sly-test="${trail.next}" href="${trail.next.url}">
+      <span class="story-trail__kicker">Next →</span>
+      <span class="story-trail__title">${trail.next.title}</span>
+    </a>
+  </div>
+</nav>
+</sly>

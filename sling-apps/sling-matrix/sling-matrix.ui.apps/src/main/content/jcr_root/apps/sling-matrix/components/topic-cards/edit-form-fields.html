@@ -1,0 +1,58 @@
+<div class="edit-fields-list">
+	<div class="edit-fields-group">
+		<div class="edit-fields-grid">
+			<label class="edit-field-row">
+				<span class="edit-field-meta">
+					<span class="edit-field-label">Headline</span>
+					<small class="edit-field-description">Optional heading shown above the card grid.</small>
+				</span>
+				<input type="text" name="headline" value="${properties.headline}"
+					class="edit-field-input" placeholder="e.g. Follow Your Curiosity" form="editor-form" />
+			</label>
+			<label class="edit-field-row">
+				<span class="edit-field-meta">
+					<span class="edit-field-label">Intro</span>
+					<small class="edit-field-description">Short one-line lead below the heading.</small>
+				</span>
+				<input type="text" name="intro" value="${properties.intro}"
+					class="edit-field-input" placeholder="Pick a rabbit hole to go deeper." form="editor-form" />
+			</label>
+			<label class="edit-field-row">
+				<span class="edit-field-meta">
+					<span class="edit-field-label">Mode</span>
+					<small class="edit-field-description">List child pages automatically, or pick specific curated paths.</small>
+				</span>
+				<select name="mode" class="edit-field-input" form="editor-form">
+					<option value="children" selected="${properties.mode != 'curated'}">Child pages (automatic)</option>
+					<option value="curated" selected="${properties.mode == 'curated'}">Curated paths</option>
+				</select>
+			</label>
+			<label class="edit-field-row">
+				<span class="edit-field-meta">
+					<span class="edit-field-label">Columns</span>
+					<small class="edit-field-description">Desktop grid column count.</small>
+				</span>
+				<select name="columns" class="edit-field-input" form="editor-form">
+					<option value="3" selected="${properties.columns != '2'}">3 columns</option>
+					<option value="2" selected="${properties.columns == '2'}">2 columns</option>
+				</select>
+			</label>
+			<label class="edit-field-row">
+				<span class="edit-field-meta">
+					<span class="edit-field-label">Source path</span>
+					<small class="edit-field-description">For child mode: optional JCR path (blank = current page).</small>
+				</span>
+				<input type="text" name="sourcePath" value="${properties.sourcePath}"
+					class="edit-field-input" placeholder="/content/sling-matrix/home/basics" form="editor-form" />
+			</label>
+			<label class="edit-field-row">
+				<span class="edit-field-meta">
+					<span class="edit-field-label">Curated paths</span>
+					<small class="edit-field-description">For curated mode: one path per line (absolute or relative to home).</small>
+				</span>
+				<textarea name="curatedPaths" rows="6" class="edit-field-input"
+					placeholder="story&#10;story/agent-smith&#10;develop/frontend-build" form="editor-form">${properties.curatedPaths}</textarea>
+			</label>
+		</div>
+	</div>
+</div>

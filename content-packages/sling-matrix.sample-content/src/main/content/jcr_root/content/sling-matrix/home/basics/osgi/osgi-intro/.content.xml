@@ -4,6 +4,7 @@
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
         jcr:primaryType="nt:unstructured"
+        jcr:description="Bundles, package imports/exports, semantic versioning, and the dynamic OSGi lifecycle."
         jcr:title="OSGi Introduction"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main
