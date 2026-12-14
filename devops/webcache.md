@@ -18,7 +18,9 @@ Browser ──► Traefik ──► webcache ──► Sling (slingslop:8080)
              rate-limit)  Sling filter)
 ```
 
-TLS termination, HTTP basic-auth (editor) and rate-limiting live at **Traefik**.
+TLS termination and HTTP basic-auth (editor) live at **Traefik**. The Matrix login
+POST receives a dedicated Traefik rate limit when member POST paths are configured;
+other traffic is not rate-limited by this configuration.
 The webcache is responsible only for **caching**, **URL shortening** and
 **Sling-aware request filtering**.
 
@@ -135,6 +137,23 @@ suit a normal public HTML site. Set them per tenant in the environment file:
 | `denySelectors` | Sling selector / view names always blocked (`.infinity.` dumps, `.sysview.`, …). | `infinity, tidy, sysview, docview, children, query` |
 | `denyPathPrefixes` | Internal JCR trees never reachable through the cache. | `system, bin, crx, libs/granite` |
 | `uncachedPatterns` | **Uncached paths / selectors / extensions** — regexes that must never be cached (still proxied, always fresh). | `[]` |
+| `memberPaths` | Paths relative to `contentRoot` that receive cookies and bypass the cache in all URL forms. | `[]` |
+| `memberPostPaths` | Paths relative to `contentRoot` that additionally permit POST. Include them in `memberPaths`. | `[]` |
+
+For Matrix, `memberPaths: [/home/members, /login]` and `memberPostPaths: [/login]`.
+The public host also denies all three forms of the admin path. All engines strip
+`Authorization` everywhere and strip cookies and `Set-Cookie` outside the member
+paths. This applies to every tenant, including zengarden.
+
+| Request | Cookie to Sling | Authorization | Cache | Set-Cookie | Methods |
+|---|---|---|---|---|---|
+| Other paths | removed | removed | normal | removed | GET, HEAD |
+| `memberPaths` | forwarded | removed | bypassed, `private, no-store` | passed with Secure and SameSite=Lax | GET, HEAD |
+| `memberPostPaths` | forwarded | removed | bypassed, `private, no-store` | passed with Secure and SameSite=Lax | GET, HEAD, POST |
+
+The webcache adds Secure because its connection to Sling is HTTP. Consequently,
+use HTTPS at the browser when testing member logins through the cache; a plain
+HTTP browser will not return the Secure cookie.
 | `allowedMethods` | HTTP methods forwarded to Sling; anything else → 405. | `GET, HEAD` |
 | `htmlTtlSeconds` / `staticTtlSeconds` | Cache lifetime for HTML-ish vs. long-lived static assets (images/fonts). | `10` / `2592000` |
 | `cssJsTtlSeconds` | Cache lifetime for css/js specifically. Defaults to `staticTtlSeconds` (assumes fingerprinted clientlib URLs); override to a short value (e.g. `300`) for apps with no cache-busting on their css/js, like `zengarden`/`zen`, so a deploy is picked up quickly. | `${staticTtlSeconds}` |

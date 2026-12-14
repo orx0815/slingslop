@@ -1,0 +1,22 @@
+<section class="member-login">
+  <h1>Members login</h1>
+  <p class="member-login__intro">Sign in to access the members area.</p>
+  <form id="members-login" class="member-login__form" method="post" action="${resource.path}/j_security_check">
+    <input type="hidden" name="j_validate" value="true" />
+    <label for="member-login-name">Login name</label>
+    <input id="member-login-name" name="j_username" autocomplete="username" required />
+    <label for="member-login-password">Password</label>
+    <input id="member-login-password" type="password" name="j_password" autocomplete="current-password" required />
+    <button type="submit">Log in</button>
+    <p id="members-login-error" class="member-login__error" role="alert" hidden>Wrong name or password.</p>
+  </form>
+  <div class="member-login__actions">
+    <a href="${resource.path}.password.html">Change password</a>
+    <sly data-sly-use.payments="org.motorbrot.slingmatrix.slingmodels.PaymentLinks" />
+    <form data-sly-repeat.provider="${payments.providers}" method="post"
+          action="${'{0}.checkout.{1}.html' @ format=[resource.path, provider]}">
+      <button type="submit">Pay online (${provider})</button>
+    </form>
+    <form method="post" action="${resource.path}.logout.html"><button type="submit">Log out</button></form>
+  </div>
+</section>

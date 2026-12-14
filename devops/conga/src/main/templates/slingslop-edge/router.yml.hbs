@@ -4,6 +4,28 @@
 
 http:
   routers:
+{{#if memberPostPaths}}
+    # Only the form handler is rate-limited; future signed notifications are not.
+    {{tenant}}-members-login:
+      # Sling accepts j_security_check under arbitrary suffixes of /login, not
+      # just /login/j_security_check; cover those aliases as well.
+      rule: "(Host(`{{subdomain}}.{{domain}}`){{#each serverAliases}} || Host(`{{this}}`){{/each}}) && Method(`POST`) && ({{#each memberPostPaths}}{{#unless @first}} || {{/unless}}PathRegexp(`^((/content)?{{../shortContentPath}})?{{this}}([./].*)?/j_security_check$`){{/each}})"
+      entryPoints:
+      - websecure
+      priority: 1000
+      service: {{tenant}}
+      middlewares:
+{{#each middlewares}}
+      - {{this}}@file
+{{/each}}
+      - members-login-rate-limit@file
+{{#if acme}}
+      tls:
+        certResolver: letsencrypt
+{{else}}
+      tls: {}
+{{/if}}
+{{/if}}
     {{tenant}}:
       rule: "Host(`{{subdomain}}.{{domain}}`){{#each serverAliases}} || Host(`{{this}}`){{/each}}"
       entryPoints:

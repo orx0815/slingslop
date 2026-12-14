@@ -99,6 +99,11 @@ config:
   # always fetched fresh. Empty = cache everything cacheable.
   uncachedPatterns: []
 
+  # Relative to contentRoot. Only these paths receive browser cookies; they
+  # always bypass the cache. POST is additionally limited to memberPostPaths.
+  memberPaths: []
+  memberPostPaths: []
+
   # Cache lifetime for HTML-ish responses, in seconds (short — content changes).
   htmlTtlSeconds: 10
 

@@ -17,7 +17,13 @@ server {
 
     # ── Security filtering (the app's front-line protection) ────────────────
     # Method allow-list.
-    if ($request_method !~ ^(?:$^{{#each allowedMethods}}|{{this}}{{/each}})$) { return 405; }
+    if ($request_method !~ ^(?:POST|$^{{#each allowedMethods}}|{{this}}{{/each}})$) { return 405; }
+    set $postflag "";
+    if ($request_method = POST) { set $postflag "deny"; }
+{{#each memberPostPaths}}
+    if ($uri ~ "^((/content)?{{../shortContentPath}})?{{this}}([./]|$)") { set $postflag "${postflag}-ok"; }
+{{/each}}
+    if ($postflag = "deny") { return 405; }
     # Dangerous selectors / views, numbered json dumps and internal trees.
     if ($uri ~* "\.(?:$^{{#each denySelectors}}|{{this}}{{/each}})\.")  { return 403; }
     if ($uri ~  "\.[0-9]+\.json")                                       { return 403; }
@@ -25,7 +31,7 @@ server {
     # (e.g. /bin/public for the clientlib servlet). nginx `if` has no AND, so
     # combine flags like the .json allow-list below.
     set $denyflag "";
-    if ($uri ~* "^/(?:$^{{#each denyPathPrefixes}}|{{this}}{{/each}})/") { set $denyflag "deny"; }
+    if ($uri ~* "^/(?:$^{{#each denyPathPrefixes}}|{{this}}{{/each}})(?:[./]|$)") { set $denyflag "deny"; }
 {{#each passthroughPaths}}
     if ($uri ~ "^{{this}}/") { set $denyflag "${denyflag}-ok"; }
 {{/each}}
@@ -59,9 +65,30 @@ server {
     proxy_no_cache     $nocache;
 
     proxy_set_header   Host $host;
+    proxy_set_header   Cookie "";
+    proxy_set_header   Authorization "";
+    proxy_hide_header  Set-Cookie;
     # ProxyPassReverse equivalent — strip the internal backend host from 30x.
     proxy_redirect     http://slingslop:8080/ /;
     proxy_ignore_headers Cache-Control Expires Set-Cookie;
+
+{{#each memberPaths}}
+    # Match short, half and long URLs, then canonicalize before proxying.
+    location ~ "^((/content)?{{../shortContentPath}})?{{this}}([./]|$)" {
+        rewrite "^((/content)?{{../shortContentPath}})?({{this}}(?:[./].*|$))" "{{../contentRoot}}$3" break;
+        proxy_pass http://slingslop:8080;
+        proxy_cache off;
+        proxy_set_header Host $host;
+        proxy_set_header Cookie $http_cookie;
+        proxy_set_header Authorization "";
+        proxy_pass_header Set-Cookie;
+        proxy_cookie_flags ~ secure samesite=lax;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "private, no-store" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+    }
+{{/each}}
 
     # Allow list: paths reaching Sling UNREWRITTEN ({{appsRoot}} + passthroughPaths).
     # {{appsRoot}} serves the app's css/js clientlibs -> cssJsTtlSeconds (short for

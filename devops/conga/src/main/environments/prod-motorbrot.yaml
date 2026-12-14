@@ -63,6 +63,9 @@ tenants:
   config:
     contentRoot: /content/sling-matrix
     appsRoot: /apps/sling-matrix
+    memberPaths: [/home/members, /login]
+    memberPostPaths: [/login]
+    denyPathPrefixes: [system, bin, crx, libs/granite, admin, sling-matrix/admin, content/sling-matrix/admin]
     subdomain: www
     serverAliases:
     - "${domain}"

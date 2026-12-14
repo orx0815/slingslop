@@ -20,6 +20,44 @@ import stylus from 'highlight.js/lib/languages/stylus';
 import java from 'highlight.js/lib/languages/java';
 import typescript from 'highlight.js/lib/languages/typescript';
 
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector<HTMLFormElement>('#members-login');
+  const error = document.querySelector<HTMLElement>('#members-login-error');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new URLSearchParams(new FormData(form) as unknown as URLSearchParams),
+      });
+      if (response.ok) {
+        const target = new URL(
+          new URLSearchParams(location.search).get('returnTo') ||
+            '/content/sling-matrix/home/members.html',
+          location.origin
+        );
+        // Never allow a login link to send a member to a different origin.
+        location.assign(
+          target.origin === location.origin
+            ? target.href
+            : '/content/sling-matrix/home/members.html'
+        );
+      } else if (error) {
+        error.hidden = false;
+        error.textContent =
+          response.status === 403
+            ? 'Wrong name or password.'
+            : 'Login unavailable. Please try again.';
+      }
+    } catch {
+      if (error) {
+        error.hidden = false;
+        error.textContent = 'Login unavailable. Please try again.';
+      }
+    }
+  });
+});
+
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('sh', bash);
 hljs.registerLanguage('css', css);

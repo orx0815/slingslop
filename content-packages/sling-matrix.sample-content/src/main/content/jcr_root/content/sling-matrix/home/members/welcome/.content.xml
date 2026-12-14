@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="sling:OrderedFolder" jcr:title="Welcome" sling:resourceType="sling-matrix/pages/page">
+    <jcr:content jcr:primaryType="nt:unstructured" jcr:title="Welcome, members" sling:resourceType="sling-matrix/pages/contentpage">
+        <main jcr:primaryType="nt:unstructured" sling:resourceType="sling-matrix/components/parsys">
+            <welcome jcr:primaryType="nt:unstructured" sling:resourceType="sling-matrix/components/text-block"
+                text="&lt;p&gt;This sample page is only for members.&lt;/p&gt;"/>
+        </main>
+    </jcr:content>
+</jcr:root>

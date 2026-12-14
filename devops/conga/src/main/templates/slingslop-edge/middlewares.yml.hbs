@@ -5,6 +5,12 @@
 http:
   middlewares:
 
+    members-login-rate-limit:
+      rateLimit:
+        average: 10
+        period: 1m
+        burst: 5
+
     sec-headers:
       headers:
         frameDeny: true

@@ -20,10 +20,32 @@
 
    RewriteEngine on
 
+   # Classify the original inbound URL before proxy rewriting. A boundary is
+   # required: /login-other must never receive a member's cookie.
+{{#each memberPaths}}
+   SetEnvIf Request_URI "^((/content)?{{../shortContentPath}})?{{this}}([./]|$)" SLING_MEMBER=1
+   CacheDisable {{this}}
+   CacheDisable {{../shortContentPath}}{{this}}
+   CacheDisable {{../contentRoot}}{{this}}
+{{/each}}
+{{#each memberPostPaths}}
+   SetEnvIf Request_URI "^((/content)?{{../shortContentPath}})?{{this}}([./]|$)" SLING_MEMBER_POST=1
+{{/each}}
+   RequestHeader unset Authorization
+   RequestHeader unset Cookie env=!SLING_MEMBER
+   Header onsuccess unset Set-Cookie env=!SLING_MEMBER
+   Header always unset Set-Cookie env=!SLING_MEMBER
+   Header onsuccess edit Set-Cookie "$" "; Secure; SameSite=Lax" env=SLING_MEMBER
+   Header always edit Set-Cookie "$" "; Secure; SameSite=Lax" env=SLING_MEMBER
+   Header onsuccess unset Cache-Control env=SLING_MEMBER
+   Header always set Cache-Control "private, no-store" env=SLING_MEMBER
+
    # ── Security filtering (the app's front-line protection) ─────────────────
    # Method allow-list — reject anything not in allowedMethods (POST/DELETE/…).
    RewriteCond %{REQUEST_METHOD} !^(?:$^{{#each allowedMethods}}|{{this}}{{/each}})$ [NC]
-   RewriteRule .* - [F,L]
+   RewriteCond %{REQUEST_METHOD} !^POST$ [OR]
+   RewriteCond %{ENV:SLING_MEMBER_POST} !=1
+   RewriteRule .* - [R=405,L]
 
    # Dangerous Sling selectors / views (.infinity. .tidy. …) → 403.
    RewriteRule "\.(?:$^{{#each denySelectors}}|{{this}}{{/each}})\." - [F,L,NC]
@@ -35,7 +57,7 @@
 {{#each passthroughPaths}}
    RewriteCond %{REQUEST_URI} !^{{this}}/
 {{/each}}
-   RewriteRule "^/(?:$^{{#each denyPathPrefixes}}|{{this}}{{/each}})/" - [F,L,NC]
+   RewriteRule "^/(?:$^{{#each denyPathPrefixes}}|{{this}}{{/each}})(?:[./]|$)" - [F,L,NC]
 
    # Compute the TRUE Sling extension (first .ext before any /suffix) into an
    # env var, then allow a `.json` extension only under an allow-listed prefix.

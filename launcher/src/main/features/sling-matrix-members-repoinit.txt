@@ -1,0 +1,40 @@
+create group sling-matrix-members with path sling-matrix
+create group sling-matrix-member-admins with path sling-matrix
+create service user sling-matrix-members-service
+# Checkout needs the member's private provider reference but never changes membership.
+create service user sling-matrix-members-checkout
+
+create path (sling:OrderedFolder) /content/sling-matrix/home/members
+create path (sling:OrderedFolder) /content/sling-matrix/admin
+create path (rep:AuthorizableFolder) /home/users/sling-matrix
+create path (sling:Folder) /var/sling-matrix/members/records
+create path (sling:Folder) /var/sling-matrix/members/events
+
+set ACL on /content/sling-matrix/home/members
+    deny jcr:read for everyone
+    allow jcr:read for sling-matrix-members,sling-matrix-member-admins
+end
+
+# Membership dates and payment deduplication must not inherit the user's
+# self-service jcr:all ACL on their authorizable node.
+set ACL on /var/sling-matrix/members
+    deny jcr:read,jcr:write for everyone
+    allow jcr:read,rep:write for sling-matrix-member-admins,sling-matrix-members-service
+    allow jcr:read for sling-matrix-members-checkout
+end
+
+set ACL on /content/sling-matrix/admin
+    deny jcr:read for everyone
+    allow jcr:read for sling-matrix-member-admins
+end
+
+set ACL on /home/users/sling-matrix,/home/groups/sling-matrix
+    allow jcr:read,rep:write,rep:userManagement for sling-matrix-member-admins,sling-matrix-members-service
+    allow jcr:read for sling-matrix-members-checkout
+end
+
+# Oak's user-creation action writes the new user's self-service ACL. These
+# privileges are scoped to member users; they are not needed on the groups.
+set ACL on /home/users/sling-matrix
+    allow jcr:readAccessControl,jcr:modifyAccessControl for sling-matrix-member-admins,sling-matrix-members-service
+end
