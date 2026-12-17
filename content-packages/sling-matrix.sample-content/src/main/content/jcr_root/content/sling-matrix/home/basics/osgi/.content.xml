@@ -19,7 +19,7 @@
             <intro
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;OSGi gives Java real modularity: versioned bundles, explicit package exports, and Declarative Services that wire components dynamically at runtime.&lt;/p&gt;"/>
+                text="&lt;p>OSGi gives Java real modularity: versioned bundles, explicit package exports, and Declarative Services that wire components dynamically at runtime.&lt;/p>"/>
             <cards
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/topic-cards"

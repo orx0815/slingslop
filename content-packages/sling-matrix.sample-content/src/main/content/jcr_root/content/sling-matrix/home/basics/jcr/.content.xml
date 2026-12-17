@@ -19,7 +19,7 @@
             <intro
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;Everything in Sling lives in a hierarchical tree of nodes and properties — powered by &lt;strong&gt;Apache Jackrabbit Oak&lt;/strong&gt;. Think of it as the sweet spot between a filesystem and a database.&lt;/p&gt;"/>
+                text="&lt;p>Everything in Sling lives in a hierarchical tree of nodes and properties — powered by &lt;strong>Apache Jackrabbit Oak&lt;/strong>. Think of it as the sweet spot between a filesystem and a database.&lt;/p>"/>
             <cards
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/topic-cards"

@@ -7,8 +7,8 @@
         jcr:description="The three foundational pillars from our brief training slides: JCR content repository, OSGi modular runtime, and Apache Sling."
         jcr:primaryType="nt:unstructured"
         jcr:title="Basics"
-        navTag="Foundations"
-        sling:resourceType="sling-matrix/pages/contentpage">
+        sling:resourceType="sling-matrix/pages/contentpage"
+        navTag="Foundations">
         <main
             jcr:primaryType="nt:unstructured"
             sling:resourceType="sling-matrix/components/parsys"
@@ -20,7 +20,7 @@
             <intro
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;Compact, slide-style reference notes covering the three technologies under the hood of every Sling application: &lt;strong&gt;JCR&lt;/strong&gt; (the tree repository), &lt;strong&gt;OSGi&lt;/strong&gt; (the modular Java runtime), and &lt;strong&gt;Apache Sling&lt;/strong&gt; (resource resolution, HTL, and Sling Models).&lt;/p&gt;"/>
+                text="&lt;p>Compact, slide-style reference notes covering the three technologies under the hood of every Sling application: &lt;strong>JCR&lt;/strong> (the tree repository), &lt;strong>OSGi&lt;/strong> (the modular Java runtime), and &lt;strong>Apache Sling&lt;/strong> (resource resolution, HTL, and Sling Models).&lt;/p>"/>
             <cards
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/topic-cards"

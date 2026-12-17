@@ -7,8 +7,8 @@
         jcr:description="Why Apache Sling + HTMX, how inline editing works without an SPA, how Agent Smith scaffolds apps, and the CSS Zen Garden origin story."
         jcr:primaryType="nt:unstructured"
         jcr:title="Story"
-        navTag="Start Here"
-        sling:resourceType="sling-matrix/pages/contentpage">
+        sling:resourceType="sling-matrix/pages/contentpage"
+        navTag="Start Here">
         <main
             jcr:primaryType="nt:unstructured"
             sling:resourceType="sling-matrix/components/parsys"
@@ -20,7 +20,7 @@
             <intro
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;Five short chapters that explain &lt;strong&gt;why&lt;/strong&gt; this stack exists: what Apache Sling actually is, why Hypermedia-Driven Applications beat SPA sprawl for content-heavy apps, how inline editing works with almost no JavaScript, and how &lt;strong&gt;Agent Smith&lt;/strong&gt; scaffolds a complete app for you.&lt;/p&gt;"/>
+                text="&lt;p>Five short chapters that explain &lt;strong>why&lt;/strong> this stack exists: what Apache Sling actually is, why Hypermedia-Driven Applications beat SPA sprawl for content-heavy apps, how inline editing works with almost no JavaScript, and how &lt;strong>Agent Smith&lt;/strong> scaffolds a complete app for you.&lt;/p>"/>
             <chapters
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/topic-cards"
