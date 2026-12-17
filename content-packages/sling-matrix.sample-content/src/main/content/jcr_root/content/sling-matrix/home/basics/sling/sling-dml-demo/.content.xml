@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Responsive focal-point images powered by the Digital Media Library (DML) feature."
+        jcr:primaryType="nt:unstructured"
         jcr:title="DML Feature Image Demo"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Logback per-bundle logging, JMX MBeans, Prometheus metrics, and alerting on what matters."
+        jcr:primaryType="nt:unstructured"
         jcr:title="Observability"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

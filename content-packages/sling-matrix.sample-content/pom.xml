@@ -27,6 +27,9 @@
                 <configuration>
                     <filterSource>${basedir}/src/main/content/META-INF/vault/filter.xml</filterSource>
                     <packageType>content</packageType>
+                    <properties>
+                        <acHandling>merge_preserve</acHandling>
+                    </properties>
                 </configuration>
             </plugin>
 

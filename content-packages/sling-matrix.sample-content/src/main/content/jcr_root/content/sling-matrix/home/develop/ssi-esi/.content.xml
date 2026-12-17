@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Cache full HTML pages at the proxy while refreshing dynamic component fragments via SSI or ESI."
+        jcr:primaryType="nt:unstructured"
         jcr:title="SSI &amp; ESI: Dynamic Includes"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

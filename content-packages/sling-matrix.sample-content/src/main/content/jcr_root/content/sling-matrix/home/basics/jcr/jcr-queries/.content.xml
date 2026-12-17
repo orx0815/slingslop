@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Querying the repository with JCR-SQL2, Oak indexes, and when to traverse vs query."
+        jcr:primaryType="nt:unstructured"
         jcr:title="JCR Queries"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

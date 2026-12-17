@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="How the three pillars — OSGi, JCR, and Sling — fit together and how to navigate this guide."
+        jcr:primaryType="nt:unstructured"
         jcr:title="Getting Started"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

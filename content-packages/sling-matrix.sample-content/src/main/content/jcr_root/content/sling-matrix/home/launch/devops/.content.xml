@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Build-once, deploy-many packaging: OSGi bundles, FileVault zips, Feature Model, and container images."
+        jcr:primaryType="nt:unstructured"
         jcr:title="Shipping a Sling App"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Testing Sling Models, servlets, and JCR trees fast with Sling Mocks."
+        jcr:primaryType="nt:unstructured"
         jcr:title="Unit Testing with Sling"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main
