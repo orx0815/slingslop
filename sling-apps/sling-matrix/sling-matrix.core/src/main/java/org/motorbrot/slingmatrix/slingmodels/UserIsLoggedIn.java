@@ -7,7 +7,7 @@ import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.injectorspecific.Self;
 
 /**
- * Checks whether the current user is authenticated (i.e. not anonymous).
+ * Checks whether the current user can edit the current resource.
  *
  * <p>
  * Used in HTL templates to guard editor CSS/JS includes and {@code hx-*}
@@ -41,8 +41,7 @@ public class UserIsLoggedIn {
    */
   @Inject
   public UserIsLoggedIn(@Self SlingJakartaHttpServletRequest request) {
-    String userId = request.getResourceResolver().getUserID();
-    this.loggedIn = userId != null && !"anonymous".equals(userId);
+    this.loggedIn = EditorAccess.canEdit(request);
   }
 
   /**

@@ -7,8 +7,8 @@
         jcr:description="Frontend build &amp; CSS-first patterns, Sling Feature Model, Context-Aware Config, SSI/ESI dynamic includes, and Content Distribution."
         jcr:primaryType="nt:unstructured"
         jcr:title="Develop"
-        navTag="Architecture"
-        sling:resourceType="sling-matrix/pages/contentpage">
+        sling:resourceType="sling-matrix/pages/contentpage"
+        navTag="Architecture">
         <main
             jcr:primaryType="nt:unstructured"
             sling:resourceType="sling-matrix/components/parsys"
@@ -20,7 +20,7 @@
             <intro
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;Once the basics click, these topics cover how real Slingslop apps are structured, styled, assembled into features, cached with SSI/ESI, and distributed.&lt;/p&gt;"/>
+                text="&lt;p>Once the basics click, these topics cover how real Slingslop apps are structured, styled, assembled into features, cached with SSI/ESI, and distributed.&lt;/p>"/>
             <cards
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/topic-cards"

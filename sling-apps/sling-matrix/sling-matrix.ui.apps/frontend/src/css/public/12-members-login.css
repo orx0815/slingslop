@@ -1,0 +1,80 @@
+/* Members login is public, but its controls are scoped to this page. */
+.member-login {
+  width: min(100%, 32rem);
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.member-login__intro {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.member-login__form {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.member-login__form label {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.member-login__form input:not([type='hidden']) {
+  width: 100%;
+  min-width: 0;
+  padding: .75rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.member-login button {
+  width: fit-content;
+  padding: .7rem 1.1rem;
+  color: var(--color-black);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.member-login button:hover {
+  background: var(--color-primary-light);
+}
+
+.member-login__error {
+  color: #ffb4a9;
+}
+
+.member-login__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.member-login__actions button {
+  color: var(--color-primary-light);
+  background: transparent;
+}
+
+.member-login__actions button:hover {
+  color: var(--color-black);
+  background: var(--color-primary-light);
+}
+
+@media (max-width: 768px) {
+  .member-login { padding: var(--space-lg) var(--space-md); }
+  .member-login h1 { padding-left: var(--space-2xl); }
+}
+
+/* The standalone password form does not include the fixed navigation button. */
+.member-password h1 { padding-left: 0; }

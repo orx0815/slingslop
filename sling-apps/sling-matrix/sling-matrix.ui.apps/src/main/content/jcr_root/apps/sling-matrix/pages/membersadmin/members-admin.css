@@ -1,0 +1,46 @@
+/* Standalone administration UI: intentionally independent of the editor bundle. */
+:root {
+  color-scheme: dark;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #d7f3dd;
+  background: #080e0b;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.admin-shell { width: min(100% - 2rem, 64rem); margin: 0 auto; padding: 3rem 0 5rem; }
+.page-header { margin-bottom: 2rem; }
+.eyebrow { color: #63db86; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3 { color: #effff2; line-height: 1.2; }
+h1 { margin: .4rem 0; font-size: clamp(2rem, 5vw, 3rem); }
+h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+h3 { margin: 0; font-size: 1rem; }
+p { overflow-wrap: anywhere; }
+.page-header > p:last-child, .hint, .optional, .member-id, .empty { color: #a4bca9; }
+.panel { background: #101b14; border: 1px solid #284733; border-radius: .6rem; padding: clamp(1.1rem, 3vw, 1.75rem); margin-bottom: 1rem; }
+.members { margin-top: 2rem; }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.field-wide { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: .35rem; color: #e4f9e8; font-size: .9rem; font-weight: 600; }
+.optional { font-size: .75rem; font-weight: 400; }
+input { width: 100%; min-width: 0; padding: .7rem .75rem; color: #f0fff2; background: #080f0a; border: 1px solid #52715a; border-radius: .3rem; font: inherit; }
+.field-grid label > input { margin-top: auto; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #70f99a; outline-offset: 3px; }
+button { padding: .7rem 1rem; border: 1px solid #79ec9a; border-radius: .3rem; color: #07130b; background: #79ec9a; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+button:hover { background: #a2f9b9; }
+button.secondary { color: #d7f3dd; background: #1b3021; border-color: #52715a; }
+button.secondary:hover { background: #284733; }
+button.danger { color: #ffd2cb; background: #321b1a; border-color: #89514a; }
+button.danger:hover { background: #4a2925; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.member-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.status { padding: .2rem .6rem; border-radius: 2rem; color: #98f4ad; background: #193b24; font-size: .75rem; text-transform: uppercase; }
+.status-expired, .status-revoked { color: #ffd5a1; background: #49321e; }
+.back-link { color: #9af9b1; }
+@media print {
+  :root { color-scheme: light; color: #000; background: #fff; }
+  .admin-shell { width: 100%; padding: 0; }
+  .panel { color: #000; background: #fff; border: 0; padding: 0; }
+  h1, .eyebrow { color: #000; }
+  .actions { display: none; }
+}

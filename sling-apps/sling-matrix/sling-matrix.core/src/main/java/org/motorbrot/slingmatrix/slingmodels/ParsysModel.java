@@ -37,8 +37,7 @@ public class ParsysModel {
     @Inject
     public ParsysModel(@Self SlingJakartaHttpServletRequest request) {
         ResourceResolver resolver = request.getResourceResolver();
-        String userId = resolver.getUserID();
-        this.loggedIn = userId != null && !"anonymous".equals(userId);
+        this.loggedIn = EditorAccess.canEdit(request);
 
         Resource resource = request.getResource();
         String[] names = resource.getValueMap().get("allowedComponents", String[].class);

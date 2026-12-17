@@ -1,0 +1,14 @@
+{
+  "description": "Sling Matrix members-only area",
+  "configurations": {
+    "org.motorbrot.slingmatrix.members.impl.MembersAuthenticationHandler": {
+      "path": ["/content/sling-matrix/home/members"],
+      "sling.auth.requirements": ["+/content/sling-matrix/home/members"],
+      "login.page": "/content/sling-matrix/login.html"
+    },
+    "org.apache.sling.serviceusermapping.impl.ServiceUserMapperImpl.amended~sling-matrix-members": {
+      "user.mapping": ["sling-matrix.core:members=[sling-matrix-members-service]", "sling-matrix.core:members-checkout=[sling-matrix-members-checkout]"]
+    }
+  },
+  "repoinit:TEXT|true": "@file"
+}

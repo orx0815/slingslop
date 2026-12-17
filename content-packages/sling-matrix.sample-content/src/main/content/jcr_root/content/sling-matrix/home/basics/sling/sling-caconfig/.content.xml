@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Using Sling Context-Aware Configuration in Java and HTL."
+        jcr:primaryType="nt:unstructured"
         jcr:title="Sling Context-Aware Configuration"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

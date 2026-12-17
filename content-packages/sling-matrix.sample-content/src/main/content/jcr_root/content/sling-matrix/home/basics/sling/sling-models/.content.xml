@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Annotation-driven POJOs that adapt Sling resources and requests into clean view models."
+        jcr:primaryType="nt:unstructured"
         jcr:title="Sling Models"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

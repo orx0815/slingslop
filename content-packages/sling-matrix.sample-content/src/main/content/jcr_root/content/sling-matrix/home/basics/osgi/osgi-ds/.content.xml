@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Wiring services cleanly with @Component, @Reference, and OSGi configuration annotations."
+        jcr:primaryType="nt:unstructured"
         jcr:title="OSGi Declarative Services"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

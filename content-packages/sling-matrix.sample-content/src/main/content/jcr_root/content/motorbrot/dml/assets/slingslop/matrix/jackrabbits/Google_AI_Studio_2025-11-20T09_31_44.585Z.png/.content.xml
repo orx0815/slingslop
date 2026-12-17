@@ -14,5 +14,6 @@
         width="{Long}1024"/>
     <renditions jcr:primaryType="nt:unstructured">
         <preview/>
+        <matrix-feature-mobile/>
     </renditions>
 </jcr:root>

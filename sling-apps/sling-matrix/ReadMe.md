@@ -223,7 +223,7 @@ Both bundles have minified production versions and unminified dev versions (add 
 
 This scaffolding does NOT include:
 
-- User registration / authentication UI (login/logout pages)
+- Self-registration and email-based password recovery
 - Search functionality
 - Complex Sling Models beyond `UserIsLoggedIn`
 - Asset management / image upload

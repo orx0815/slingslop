@@ -80,6 +80,7 @@ Some modules have their own `AGENTS.md` with module-specific context:
 |---|---|
 | `docs/codebase-tour.md` | High-level tour for new contributors: structure, request/edit flows, conventions, where to start |
 | `docs/editing-patterns.md` | Editing supertypes, component contract, new-component checklist |
+| `docs/members-only.md` | Matrix members-only access, operations and payment-provider integration |
 | `docs/composite-nodestore.md` | Composite NodeStore: immutable `/apps`+`/libs` from image, mutable content in volume |
 | `devops/webcache.md` | Webcache config: three cache engines (apache/nginx/varnish) + per-app cache & security knobs |
 | `devops/conga-handlebars-101.md` | How to promote a hard-coded template value to a CONGA tenant parameter; Handlebars idioms |

@@ -3,4 +3,6 @@
     jcr:primaryType="sling:OrderedFolder"
     jcr:title="Sling Matrix">
     <home/>
+    <login/>
+    <admin/>
 </jcr:root>

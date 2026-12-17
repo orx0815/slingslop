@@ -37,6 +37,7 @@
     <starter.check.paths>
       /content/slingslop/zengarden/home.html,
       /content/sling-matrix/home.html,
+      /content/sling-matrix/login.html,
       /content/ratml/home.html,
       /content/motorbrot/dml/home.html,
       /slingshot/users/slingshot1/travel/home/images/home.jpg,
@@ -46,6 +47,8 @@
       /bin/browser.html,
       /system/console/bundles
     </starter.check.paths>
+    <!-- Additional protected paths needed by integration tests, not readiness probes. -->
+    <starter.it.content.paths>/content/sling-matrix/home/members/welcome.html,/content/sling-matrix/admin/members.html</starter.it.content.paths>
     <feature.launcher.plugin.version>1.0.4</feature.launcher.plugin.version>
 
     <!-- Single source of truth for stage-sample-content + unpack-sample-content-it
@@ -58,6 +61,17 @@
   </properties>
 
   <dependencies>
+    <dependency>
+      <groupId>org.motorbrot</groupId>
+      <artifactId>sling-matrix.core</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.osgi</groupId>
+      <artifactId>osgi.core</artifactId>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
@@ -144,6 +158,7 @@
                 <includeArtifact>org.motorbrot:slingslop.launcher:slingosgifeature:digitalmedia:VERSION</includeArtifact>.
               -->
               <filesInclude>digitalmedia.json</filesInclude>
+              <filesInclude>sling-matrix-members.json</filesInclude>
               <includeArtifact>
                 <groupId>org.apache.sling</groupId>
                 <artifactId>org.apache.sling.starter</artifactId>
@@ -212,6 +227,7 @@
               <filesInclude>composite-nodestore.json</filesInclude>
               <!-- Digital Media Library feature model (see slingslop_aggregate above). -->
               <filesInclude>digitalmedia.json</filesInclude>
+              <filesInclude>sling-matrix-members.json</filesInclude>
               <includeArtifact>
                 <groupId>org.apache.sling</groupId>
                 <artifactId>org.apache.sling.starter</artifactId>
@@ -505,7 +521,7 @@
                 <argument>${project.basedir}/src/build/prune-sample-content-it.sh</argument>
                 <argument>${project.build.directory}/sample-content-it-work</argument>
                 <argument>${project.build.directory}/sample-content-it</argument>
-                <argument>${starter.check.paths}</argument>
+                <argument>${starter.check.paths},${starter.it.content.paths}</argument>
               </arguments>
             </configuration>
           </execution>
@@ -551,6 +567,7 @@
             <starter.http.test.ports>false:${http.port}</starter.http.test.ports>
             <starter.min.bundles.count>${starter.min.bundles.count}</starter.min.bundles.count>
             <starter.check.paths>${starter.check.paths}</starter.check.paths>
+            <starter.sample-content.version>${project.version}</starter.sample-content.version>
           </systemPropertyVariables>
         </configuration>
         <executions>

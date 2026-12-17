@@ -56,7 +56,13 @@ prune_dir() {
     # sibling real child nodes - other pages/subtrees the ITs never look at.
     for entry in "${dir}"/*; do
       [ -e "${entry}" ] || continue
-      if [ -d "${entry}" ] && [ "$(basename "${entry}")" != "_jcr_content" ]; then
+      [ -d "${entry}" ] || continue
+      name=$(basename "${entry}")
+      [ "${name}" = "_jcr_content" ] && continue
+      childrel="${rel}/${name}"
+      if is_exact_keep "${childrel}" || is_ancestor_of_keep "${childrel}"; then
+        prune_dir "${entry}" "${childrel}"
+      else
         rm -rf "${entry}"
       fi
     done

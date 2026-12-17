@@ -6,8 +6,8 @@
         jcr:description="Per-app esbuild + TypeScript pipeline, OKLCH CSS-first design tokens, dual public/editor bundles, and live reload via sling:fsmount."
         jcr:primaryType="nt:unstructured"
         jcr:title="Frontend Build &amp; CSS-First"
-        navTag="Frontend"
-        sling:resourceType="sling-matrix/pages/contentpage">
+        sling:resourceType="sling-matrix/pages/contentpage"
+        navTag="Frontend">
         <main
             jcr:primaryType="nt:unstructured"
             sling:resourceType="sling-matrix/components/parsys"
@@ -19,7 +19,7 @@
             <text_1
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;In Slingslop, HTML is rendered on the server by &lt;strong&gt;HTL&lt;/strong&gt;, layout and visual polish are &lt;strong&gt;CSS-first&lt;/strong&gt;, and JavaScript is a thin progressive enhancement layer (HTMX + small TypeScript modules). There is no React/Vue runtime, no client-side router, and no hydration waterfall.&lt;/p&gt;&lt;p&gt;Each &lt;code&gt;*.ui.apps&lt;/code&gt; module owns its own &lt;code&gt;frontend/&lt;/code&gt; subfolder driven by &lt;code&gt;frontend-maven-plugin&lt;/code&gt; and &lt;strong&gt;esbuild&lt;/strong&gt;. Every build emits two clean bundles straight into the JCR &lt;code&gt;/apps/&amp;lt;app&amp;gt;/js&lt;/code&gt; and &lt;code&gt;css&lt;/code&gt; folders:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;public bundle&lt;/strong&gt; — loaded for every visitor (tiny, cacheable, minified).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;editor bundle&lt;/strong&gt; — Tiptap + HTMX editing glue, loaded &lt;em&gt;only&lt;/em&gt; when a user is logged in.&lt;/li&gt;&lt;/ul&gt;"/>
+                text="&lt;p>In Slingslop, HTML is rendered on the server by &lt;strong>HTL&lt;/strong>, layout and visual polish are &lt;strong>CSS-first&lt;/strong>, and JavaScript is a thin progressive enhancement layer (HTMX + small TypeScript modules). There is no React/Vue runtime, no client-side router, and no hydration waterfall.&lt;/p>&lt;p>Each &lt;code>*.ui.apps&lt;/code> module owns its own &lt;code>frontend/&lt;/code> subfolder driven by &lt;code>frontend-maven-plugin&lt;/code> and &lt;strong>esbuild&lt;/strong>. Every build emits two clean bundles straight into the JCR &lt;code>/apps/&amp;lt;app&amp;gt;/js&lt;/code> and &lt;code>css&lt;/code> folders:&lt;/p>&lt;ul>&lt;li>&lt;strong>public bundle&lt;/strong> — loaded for every visitor (tiny, cacheable, minified).&lt;/li>&lt;li>&lt;strong>editor bundle&lt;/strong> — Tiptap + HTMX editing glue, loaded &lt;em>only&lt;/em> when a user is logged in.&lt;/li>&lt;/ul>"/>
             <headline_2
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/slide-headline"
@@ -27,7 +27,7 @@
             <text_2
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;Instead of hand-maintaining dozens of hex codes, Sling Matrix derives its entire palette in &lt;strong&gt;OKLCH&lt;/strong&gt; from just two CSS custom properties in &lt;code&gt;00-variables.css&lt;/code&gt;. Even neutrals, surfaces, borders, and shadows carry a subtle tint of the primary hue — change two numbers and the whole site rethemes.&lt;/p&gt;"/>
+                text="&lt;p>Instead of hand-maintaining dozens of hex codes, Sling Matrix derives its entire palette in &lt;strong>OKLCH&lt;/strong> from just two CSS custom properties in &lt;code>00-variables.css&lt;/code>. Even neutrals, surfaces, borders, and shadows carry a subtle tint of the primary hue — change two numbers and the whole site rethemes.&lt;/p>"/>
             <code_1
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/code-block"
@@ -40,7 +40,7 @@
             <text_3
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;Combine &lt;code&gt;npm run watch&lt;/code&gt; with Sling's File System Resource Provider (&lt;code&gt;mvn sling:fsmount&lt;/code&gt;). Add the &lt;code&gt;.noMinLibs&lt;/code&gt; URL selector (e.g. &lt;code&gt;home.noMinLibs.html&lt;/code&gt;) to load unminified bundles with inline source maps — using a selector rather than a query parameter keeps reverse-proxy cache keys clean.&lt;/p&gt;"/>
+                text="&lt;p>Combine &lt;code>npm run watch&lt;/code> with Sling's File System Resource Provider (&lt;code>mvn sling:fsmount&lt;/code>). Add the &lt;code>.noMinLibs&lt;/code> URL selector (e.g. &lt;code>home.noMinLibs.html&lt;/code>) to load unminified bundles with inline source maps — using a selector rather than a query parameter keeps reverse-proxy cache keys clean.&lt;/p>"/>
             <code_2
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/code-block"

@@ -19,7 +19,7 @@
             <intro
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/text-block"
-                text="&lt;p&gt;Sling maps every URL to a resource first and picks the rendering script from &lt;code&gt;sling:resourceType&lt;/code&gt;. Walk through the nine core topics below.&lt;/p&gt;"/>
+                text="&lt;p>Sling maps every URL to a resource first and picks the rendering script from &lt;code>sling:resourceType&lt;/code>. Walk through the nine core topics below.&lt;/p>"/>
             <cards
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="sling-matrix/components/topic-cards"

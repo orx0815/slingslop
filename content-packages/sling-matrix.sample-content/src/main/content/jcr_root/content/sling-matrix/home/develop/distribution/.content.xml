@@ -3,8 +3,8 @@
     jcr:primaryType="sling:Folder"
     sling:resourceType="sling-matrix/pages/page">
     <jcr:content
-        jcr:primaryType="nt:unstructured"
         jcr:description="Replicating content trees across author and publish instances with Sling Content Distribution."
+        jcr:primaryType="nt:unstructured"
         jcr:title="Sling Content Distribution"
         sling:resourceType="sling-matrix/pages/contentpage">
         <main

@@ -33,6 +33,9 @@ acl purgers {
 }
 
 sub vcl_recv {
+    # Never trust a marker supplied by the client, or Basic credentials.
+    unset req.http.X-Slingslop-Member;
+    unset req.http.Authorization;
     # ── Flush endpoint: same contract as apache/nginx (GET/POST :8088/flush?
     # prefix=...), so callers never need to know which engine is running.
     # `-a :8088` is added to the varnishd listener list (see compose.edge.yml.j2);
@@ -62,7 +65,11 @@ sub vcl_recv {
 
         # ── Security filtering (the app's front-line protection) ────────────
         # Method allow-list.
-        if (req.method !~ "^(?:$^{{#each allowedMethods}}|{{this}}{{/each}})$") {
+        if (req.method !~ "^(?:$^{{#each allowedMethods}}|{{this}}{{/each}})$"
+{{#each memberPostPaths}}
+         && !(req.method == "POST" && req.url ~ "^((/content)?{{../shortContentPath}})?{{this}}([./?]|$)")
+{{/each}}
+        ) {
             return (synth(405, "method not allowed"));
         }
         # Dangerous selectors / views, numbered json dumps and internal trees.
@@ -70,7 +77,7 @@ sub vcl_recv {
         # (e.g. /bin/public for the clientlib servlet).
         if (req.url ~ "(?i)\.(?:$^{{#each denySelectors}}|{{this}}{{/each}})\."
          || req.url ~ "\.[0-9]+\.json"
-         || (req.url ~ "(?i)^/(?:$^{{#each denyPathPrefixes}}|{{this}}{{/each}})/"
+         || (req.url ~ "(?i)^/(?:$^{{#each denyPathPrefixes}}|{{this}}{{/each}})(?:[./?]|$)"
 {{#each passthroughPaths}}
              && req.url !~ "^{{this}}/"
 {{/each}}
@@ -88,7 +95,9 @@ sub vcl_recv {
         # ── URL shortening: prepend the content root unless already present ──
         if (req.url == "/") {
             set req.url = "{{contentRoot}}/{{homePage}}.html";
-        } else if (req.url !~ "^(/content)?{{shortContentPath}}"
+        } else if (req.url ~ "^{{shortContentPath}}([./?]|$)") {
+            set req.url = "/content" + req.url;
+        } else if (req.url !~ "^{{contentRoot}}([./?]|$)"
                 && req.url !~ "^{{appsRoot}}"
 {{#each passthroughPaths}}
                 && req.url !~ "^{{this}}"
@@ -97,13 +106,22 @@ sub vcl_recv {
             set req.url = "{{contentRoot}}" + req.url;
         }
 
+{{#each memberPaths}}
+        if (req.url ~ "^{{../contentRoot}}{{this}}([./?]|$)") {
+            set req.http.X-Slingslop-Member = "1";
+            return (pass);
+        }
+{{/each}}
+        # A misconfigured POST-only path must never enter the shared GET cache.
+        if (req.method == "POST") { return (synth(405, "member path required")); }
+        # All other paths reach Sling anonymously, even on a pass.
+        unset req.http.Cookie;
         # UNCACHED patterns → never look up / store; always fetch fresh.
 {{#each uncachedPatterns}}
         if (req.url ~ "{{this}}") { return (pass); }
 {{/each}}
 
         # Anonymous public site → drop cookies so responses are cacheable.
-        unset req.http.Cookie;
         return (hash);
     }
 }
@@ -123,6 +141,15 @@ sub vcl_backend_response {
     # ProxyPassReverse equivalent — strip the internal backend host from 30x.
     if (beresp.http.Location) {
         set beresp.http.Location = regsub(beresp.http.Location, "^https?://slingslop:8080/", "/");
+    }
+    if (bereq.http.X-Slingslop-Member == "1") {
+        if (beresp.http.Set-Cookie) {
+            set beresp.http.Set-Cookie = beresp.http.Set-Cookie + "; Secure; SameSite=Lax";
+        }
+        set beresp.http.Cache-Control = "private, no-store";
+        set beresp.uncacheable = true;
+        set beresp.ttl = 0s;
+        return (deliver);
     }
     unset beresp.http.Set-Cookie;
 
