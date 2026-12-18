@@ -1,0 +1,6 @@
+# Prettier (endOfLine: lf) fails the build on CRLF checkouts, e.g. Windows with core.autocrlf
+*.ts text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.sh text eol=lf
