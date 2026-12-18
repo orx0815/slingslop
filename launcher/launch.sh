@@ -21,6 +21,22 @@ export JAVA_OPTS="-XX:+UseG1GC -XX:+UseCompactObjectHeaders -XX:+UseStringDedupl
 # JVM = "first init" every time), same rationale as the container's launch.sh:
 # avoids stale bundle-cache collisions if a SNAPSHOT module's bytes change
 # without its version changing across successive local launches.
-target/dependency/org.apache.sling.feature.launcher/bin/launcher \
+LAUNCHER_HOME=target/dependency/org.apache.sling.feature.launcher
+
+# The generated bin/launcher script mangles the classpath under Cygwin/MSYS
+# (ClassNotFoundException: ...launcher.impl.Main), so start the JVM directly with a
+# Windows-format classpath there.
+case "$(uname -s)" in
+  CYGWIN*|MINGW*|MSYS*)
+    # shellcheck disable=SC2086
+    exec java $JAVA_OPTS \
+        -classpath "$(cygpath --path --windows "$(pwd)/$LAUNCHER_HOME/lib/*")" \
+        org.apache.sling.feature.launcher.impl.Main \
+        -D "org.osgi.framework.storage.clean=onFirstInit" \
+        -f target/slingfeature-tmp/feature-slingslop_aggregate.json
+    ;;
+esac
+
+$LAUNCHER_HOME/bin/launcher \
     -D "org.osgi.framework.storage.clean=onFirstInit" \
     -f target/slingfeature-tmp/feature-slingslop_aggregate.json
