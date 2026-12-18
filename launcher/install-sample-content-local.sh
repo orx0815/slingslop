@@ -25,7 +25,12 @@ if [ ! -d "${SAMPLE_CONTENT_DIR}" ]; then
   exit 0
 fi
 
-SAMPLE_ZIPS=$(ls "$(pwd)/${SAMPLE_CONTENT_DIR}"/*.zip 2>/dev/null | paste -sd, - || true)
+SAMPLE_ZIPS=$(ls "$(pwd)/${SAMPLE_CONTENT_DIR}"/*.zip 2>/dev/null || true)
+# Maven runs as a Windows JVM under Cygwin/MSYS and can't resolve POSIX paths like /c/Dev/...
+case "$(uname -s)" in
+  CYGWIN*|MINGW*|MSYS*) SAMPLE_ZIPS=$(echo "$SAMPLE_ZIPS" | while read -r zip; do cygpath --windows "$zip"; done) ;;
+esac
+SAMPLE_ZIPS=$(echo "$SAMPLE_ZIPS" | paste -sd, -)
 if [ -z "$SAMPLE_ZIPS" ]; then
   echo "[sample-content] no *.zip packages found in ${SAMPLE_CONTENT_DIR}, nothing to install"
   exit 0
