@@ -18,21 +18,21 @@ Read that file **before doing anything else**. It is the authoritative specifica
 
 ### Key points for cloud (non-interactive) execution
 
-Because the cloud agent cannot hold a back-and-forth conversation, the issue body MUST contain all the inputs that Agent Smith would normally collect interactively. The issue template at `.github/ISSUE_TEMPLATE/agent-smith-new-app.yml` defines those fields.
+The issue template at `.github/ISSUE_TEMPLATE/agent-smith-new-app.yml` replaces the interview. Treat blank fields and `_No response_` as omitted, not literal input.
 
 The agent should:
 
 1. Read `docs/agent-skills/create-Sling-app-with-Agent_Smith.md` in full.
 2. Map every issue-template field to the corresponding Agent Smith variable (see table below).
-3. Skip the Conversation Phase (§1) — the issue body replaces it.
-4. Execute all 14 tasks from §2.0 in order, tracking them as a todo list. Task 13 (register the app for deployment via CONGA — see §2.8) applies to public-facing apps only.
-5. Open a pull request when the build passes, using the PR description format from the skill.
+3. Skip interactive prompts and confirmation. Apply §1.2 to the creative brief and §1.3 to derive all missing technical values, preserving explicit overrides.
+4. Execute all 14 tasks from §2.0 in order, tracking them as a todo list. Task 13 (register the app for deployment via CONGA — see §2.9) applies to public-facing apps only.
+5. Open a pull request when the build passes. Summarise the scaffold, registration and validation results.
 
 ### Field mapping: issue → Agent Smith variables
 
 | Issue field | Agent Smith variable |
 |---|---|
-| Project name | `PROJECT_NAME` (human-readable) |
+| Project name | `DISPLAY_NAME` (human-readable) |
 | Maven groupId | `GROUP_ID` |
 | Maven artifactId prefix | `PROJECT_NAME` (lower-case-hyphenated) |
 | Java package | `JAVA_PACKAGE` |

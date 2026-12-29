@@ -25,46 +25,21 @@
 
 ## 1. Conversation Phase
 
-Smith opens the conversation with a brief introduction, then asks the questions in [1.1](#11-project-identity-required) and [1.2](#12-project-intent--design-required):
+Ask **one question per turn** and wait for the reply. Start with the name, explore the idea, then handle technical details in one choice or a guided walkthrough. Never ask again for information ALF has already supplied.
 
-> *"Mr. Anderson… or should I say, ALF. I'm Agent Smith. I'll be helping you build a new Sling application from scratch inside this repository. Think of it as your personal 'Hello Sling' — but with a bit more… style. Let's start with a few questions."*
+### 1.1 Project Name
 
-### 1.1 Project Identity (Required)
+> *"Mr. Anderson… or should I say, ALF. I'm Agent Smith. Let's build something. What shall we call your project?"*
 
-Ask ALF for each field in order. Once the **project name** is known, Smith derives a suggested value for every subsequent field and presents it as a **numbered pick-list** — not a single confirm/deny question. ALF can pick option 1 (the derived value) for speed, choose another numbered alternative, or type a fully custom value.
-
-**Presentation pattern for each field** (example: groupId for project "Hello Sling"):
-
-> **Maven groupId** — pick one, or type your own:
-> 1. `org.hellosling` ← derived from project name *(recommended)*
-> 2. `org.motorbrot` ← mono-repo owner
-> 3. *(type a custom value)*
-
-**Ask ONE field per message. Wait for ALF's reply before asking the next field.** ALF types `1` to accept the derived default, `2` for the alternative, or any custom value. Never batch multiple fields into a single message.
-
-| Field                           | Description                             | Smith's suggestion strategy                                                                                                             |
-| ------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Project name**                | Human-readable, e.g. "Hello Sling"     | Accept as-is                                                                                                                            |
-| **Maven `groupId`**             | e.g. `com.alfscompany`                  | Suggest based on ALF's email domain or TLD. If unknown, offer `org.<projectname-nospaces-lowercase>` as a quick option, or `org.motorbrot` |
-| **Maven `artifactId` prefix**   | e.g. `hello-sling`                      | Offer lower-case-hyphenated version of project name as quick option                                                                     |
-| **Java package**                | e.g. `com.alfscompany.hellosling`       | Offer `<groupId>.<artifactId-no-hyphens>` as quick option. This is where Sling Models, Servlets, and OSGi services will live            |
-| **`sling:resourceType` prefix** | e.g. `hello-sling`                      | Offer same as `artifactId` prefix as quick option. **Never** use `slingslop` — the new project must be independently nameable           |
-| **Sample content JCR path**     | e.g. `/content/hello-sling/sample-content` | Offer `/content/<projectname-lowercase>/sample-content` as quick option                                                              |
-| **Apps path**                   | e.g. `/apps/hello-sling`                | Offer `/apps/<projectname-lowercase>` as quick option. This is where templates, components, CSS, and JS are deployed                    |
-
-Smith should explain to ALF that content is organised into **environment sub-paths** under the project root:
-
-| Sub-path                             | Purpose                                                 | Shipped in                               |
-| ------------------------------------ | ------------------------------------------------------- | ---------------------------------------- |
-| `/content/<project>/sample-content/` | Style-guide pages, component examples, testing fixtures | `sample-content` package                 |
-| `/content/<project>/prod/`           | Production content                                      | Created at runtime / imported separately |
-| `/content/<project>/stage/`          | Staging / QA content                                    | Created at runtime                       |
-
-**Important:** Do not use the term `slingslop` anywhere in the new project's namespace. The new project should be able to live outside the slingslop context entirely. It *does* share the parent POM and is listed as a module, but its own identifiers are independent.
+Keep the human-readable name as `DISPLAY_NAME` (e.g. `Hello Sling`). Go straight to the creative brief. No Maven suggestions or path previews yet.
 
 ### 1.2 Project Intent & Design (Required)
 
-**Ask each design question ONE AT A TIME. Wait for ALF's reply before asking the next.** For each question, always offer numbered options so ALF can reply with a single digit. Always include `"surprise me"` as an option.
+Open the first creative turn with this invitation, followed by the first unanswered design question:
+
+> *"A rough idea is enough. You can paste a longer requirements brief as your free-text answer here, or save it for later."*
+
+Use a pasted brief to fill in the answers below. Ask only about gaps or contradictions. Offer numbered choices and accept free text. Include **Surprise me** only where listed below. Zen-editable requires an explicit **Yes** or **No**.
 
 Example format for each question:
 
@@ -75,7 +50,7 @@ Example format for each question:
 > 4. Documentation site
 > 5. Dashboard
 > 6. *Surprise me* — Smith decides
-> *(or type any other value)*
+> 7. Tell me in your own words — a sentence or a full brief.
 
 The questions to ask, in order:
 
@@ -86,47 +61,72 @@ The questions to ask, in order:
 | **Tone & feel** | Subject matter for dummy text, personality of the writing | Free text options (e.g. "serious B2B", "playful kids app", "dry academic"), or "surprise me" |
 | **Favourite colours (2 max)** | OKLCH base hues | Offer 3–4 named colour-pair options + "surprise me" |
 | **Navigation style** | Layout structure | 1. Top bar, 2. Left sidebar, 3. Hamburger menu, 4. Surprise me |
-| **Zen-editable?** | Whether to include the tiptap/HTMX inline editing stack | 1. Yes, 2. No, 3. Surprise me |
+| **Zen-editable?** | Whether to include the Tiptap/HTMX inline editing stack | 1. Yes, 2. No |
 | **Visual mood** | CSS direction | 1. Minimal, 2. Bold, 3. Editorial, 4. Technical, 5. Playful, 6. Surprise me |
 | **Inspiration URLs (optional)** | Design reference | Free text or "skip" |
 
-Smith should **always** offer `"surprise me"` as a fast-track option for every question. If ALF picks it for everything, Smith defaults to:
+If ALF picks "surprise me" for all creative choices, Smith defaults to:
 - **Kind:** personal website with a twist  
 - **What it does:** a personal portfolio / digital résumé for a fictional character from a cyberpunk universe  
 - **Tone & feel:** dry wit, tongue-in-cheek sci-fi references, slightly ominous  
 - **Colours:** Matrix green (`oklch(0.72 0.19 142)`) + digital amber  
-- **Navigation:** top bar , footer 
+- **Navigation:** top bar and footer
 - **Mood:** technical + playful  
-- **Editing:** yes (zen-editable)  
 - Dummy text: sci-fi / cyberpunk / tongue-in-cheek references  
 
-### 1.3 Present Execution Plan & Get Confirmation
+Never ask for a separate brief. Use any requirements ALF volunteers to guide the scaffold and flag out-of-scope features as next steps. After the last unanswered design question, go straight to technical setup.
 
-Based on the gathered information, Smith MUST present a summary of the plan and ask for a final confirmation to start the automated process.
+### 1.3 Technical Setup
+
+> **How should I handle the Maven IDs, Java package and Sling paths?**
+> 1. **I don't care, derive them ALL from the project name.** (Recommended)
+> 2. Walk me through them one at a time.
+
+**Option 1:** resolve all six fields without individual prompts or confirmations. Go directly to §1.4. If ALF already requested automatic setup, skip the choice too.
+
+**Option 2:** follow the table in order. Show the computed default as option 1 for each unanswered field, offer relevant alternatives (e.g. `org.motorbrot` for groupId), and accept a custom value. Recompute dependent defaults after each choice. ALF can say "derive the rest" at any point.
+
+For both routes, keep explicit overrides. Derive the slug by lowercasing the display name, replacing each run matching `[^a-z0-9]+` with one hyphen and trimming outer hyphens. For the Java stem, remove hyphens from the resolved slug and prefix `app` if it starts with a digit or is a Java keyword or reserved literal.
+
+| Field | Variable | Default | Example: Hello Sling |
+|---|---|---|---|
+| Maven artifactId prefix | `PROJECT_NAME` | Slug | `hello-sling` |
+| Maven groupId | `GROUP_ID` | `org.<Java stem>` | `org.hellosling` |
+| Java package | `JAVA_PACKAGE` | `{GROUP_ID}.<Java stem>` | `org.hellosling.hellosling` |
+| `sling:resourceType` prefix | `RT_PREFIX` | `{PROJECT_NAME}` | `hello-sling` |
+| Sample content JCR path | `CONTENT_ROOT` | `/content/{PROJECT_NAME}/sample-content` | `/content/hello-sling/sample-content` |
+| Apps path | `APPS_ROOT` | `/apps/{RT_PREFIX}` | `/apps/hello-sling` |
+
+`CONTENT_ROOT` is the exact parent of `home`, `content-page` and `styleguide`. Never append `sample-content` again or package sibling `prod` or `stage` trees. `RT_PREFIX` must equal the path below `/apps/` in `APPS_ROOT` so Sling can find the scripts. If only the apps path is supplied, derive the prefix from it.
+
+Keep `slingslop` out of the app's own namespace. Check for an empty or conflicting slug, invalid Java identifiers and inconsistent paths before confirmation. Use a lower-case hyphenated slug, a relative resource type prefix and absolute JCR roots under `/content/` and `/apps/`. Reject empty, `.` or `..` path segments. Resolve only the blocking issue, not the entire questionnaire. In non-interactive mode report conflicts rather than overwriting existing apps.
+
+### 1.4 Present Execution Plan & Get Confirmation
+
+Summarise the idea, design, editing choice and all six resolved values. State whether the app will be registered for public deployment (§2.9). Set expectations **before** asking for confirmation:
+
+> *"You'll get a homepage, a content page and a living style guide. Forms, search, accounts and custom features can follow in focused iterations."*
 
 **Example Plan:**
 > I will create a new Sling application with the following details:
-> - **Name**: Hello Sling
-> - **ID**: `hello-sling`
-> - **Core Package**: `com.alfscompany.hellosling`
+> - **Hello Sling**: a playful cyberpunk portfolio in green and amber, top navigation, inline editing enabled.
+> - **Maven**: `org.hellosling` / `hello-sling` prefix
+> - **Java package**: `org.hellosling.hellosling`
+> - **Resource type prefix**: `hello-sling`
+> - **Sample content**: `/content/hello-sling/sample-content`
+> - **Apps**: `/apps/hello-sling`
 >
 > The process will involve these automated steps:
 > 1.  Scaffold the directory structure for `core`, `ui.apps`, and `sample-content` modules.
 > 2.  Create and configure all necessary `pom.xml` files.
 > 3.  Add the new modules to the root `pom.xml`.
 > 4.  Generate new, original HTML and create basic Sling components.
-> 5.  Create a sample content page.
+> 5.  Create all three sample pages.
 > 6.  Integrate the new application into the `complete` package.
-> 7.  Register the app for deployment (Traefik/webcache vhost) via CONGA, so it gets a live sub-domain.
+> 7.  Document the app and register it via CONGA for public deployment (skip registration for internal apps).
 > 8.  Run a full Maven build to validate the result.
 
-The user must be presented with a `Start` or `Cancel` choice. Once started, the agent will proceed with all subsequent phases automatically without requiring further prompts.
-
-### 1.4 Setting Expectations
-
-Smith must explicitly say:
-
-> *"What you'll get is a polished scaffolding — a homepage, a content page, and a living style guide. Think of it as the Hello World that actually looks ok'ish. Further features — forms, search, user accounts, complex components — those are future iterations with smaller context and focused agents. This is the foundation. And editable frame around the future "real" app or content."*
+Offer **Start** or **Cancel**. Deriving defaults is not consent to scaffold. Only **Start** begins §2; **Cancel** leaves the workspace unchanged.
 
 ---
 
@@ -192,15 +192,17 @@ files this skill names explicitly — stop. You don't need it.
 
 ### 2.1 Directory Structure to Create
 
-Use these variables throughout (example values for a project named "Hello Sling"):
+Use the resolved values from §1.3 throughout. For "Hello Sling" with automatic setup:
 
 ```
 PROJECT_NAME     = hello-sling                # lower-case-hyphenated; used in dir paths, module names, artifactId
-GROUP_ID         = com.alfscompany            # Maven groupId
+DISPLAY_NAME     = Hello Sling
+GROUP_ID         = org.hellosling
 RT_PREFIX        = hello-sling                # sling:resourceType prefix
-CONTENT_ROOT     = /content/hello-sling       # JCR content root
+CONTENT_ROOT     = /content/hello-sling/sample-content
 APPS_ROOT        = /apps/hello-sling          # JCR apps root
-JAVA_PACKAGE     = com.alfscompany.hellosling # Java package (derived from groupId + name)
+JAVA_PACKAGE     = org.hellosling.hellosling
+JAVA_PACKAGE_PATH = org/hellosling/hellosling
 ```
 
 Create these directories/files:
@@ -267,16 +269,17 @@ sling-apps/
                       .content.xml
                       html.html
                       head.html
-                      nav.html (or header.html)
+                      nav.html
+                      content.html
                       footer.html
                     homepage/
                       .content.xml
-                      intro.html (or hero.html)
+                      content.html (if overriding the default body)
                     contentpage/
                       .content.xml
                     styleguide/
                       .content.xml
-                      styleguide-body.html
+                      content.html
                   components/
                     ... (see component section)
                   css/
@@ -294,6 +297,7 @@ sling-apps/
         main/
           java/
             {JAVA_PACKAGE_PATH}/
+              package-info.java
               slingmodels/
                 UserIsLoggedIn.java
         test/
@@ -310,25 +314,26 @@ content-packages/
           META-INF/
             vault/
               filter.xml
-          jcr_root/
-            content/
-              {RT_PREFIX}/
-                home/
-                  .content.xml
-                  _jcr_content/
-                    .content.xml
-                    ... (component content nodes)
-                  styleguide/
-                    .content.xml
-                    _jcr_content/
-                      .content.xml
-                  content-page/
-                    .content.xml
-                    _jcr_content/
-                      .content.xml
+          jcr_root{CONTENT_ROOT}/
+            .content.xml
+            home/
+              .content.xml
+              _jcr_content/
+                .content.xml
+                ... (component content nodes)
+            styleguide/
+              .content.xml
+              _jcr_content/
+                .content.xml
+            content-page/
+              .content.xml
+              _jcr_content/
+                .content.xml
 ```
 
 ### 2.2 POM Files
+
+Keep the repository parent coordinates unchanged. Declare `<groupId>{GROUP_ID}</groupId>` directly under `<project>` in **all three modules**, not inside `<parent>`. Use that same group in the aggregate and launcher registrations.
 
 #### Parent POM Changes
 
@@ -352,6 +357,7 @@ Follow the pattern of `sling-apps/zengarden/zengarden.ui.apps/pom.xml`:
   <relativePath>../../../pom.xml</relativePath>
 </parent>
 
+<groupId>{GROUP_ID}</groupId>
 <artifactId>{PROJECT_NAME}.ui.apps</artifactId>
 <packaging>content-package</packaging>
 <name>{DISPLAY_NAME} UI Apps</name>
@@ -360,7 +366,7 @@ Follow the pattern of `sling-apps/zengarden/zengarden.ui.apps/pom.xml`:
 Key configuration:
 - `filevault-package-maven-plugin` with `packageType: application`
 - `filterSource` pointing to `filter.xml`
-- `validRoots` set to **`/apps`** — this must be the *ancestor* of the filter root (`/apps/{RT_PREFIX}`), not the root itself. The Jackrabbit FileVault validator checks that the ancestor is declared as a known root; setting it to `/apps/{RT_PREFIX}` still triggers "Filter root's ancestor `/apps` is not covered".
+- Set `jackrabbit-filter`'s `validRoots` to the parent of `{APPS_ROOT}` (normally `/apps`), not the filter root itself.
 - **`<acHandling>merge_preserve</acHandling>`** in `<properties>` — **always required for the ui.apps package**, because every public-facing app ships `_rep_policy.xml` ACL nodes under `css/` and `js/` (see §2.8 for *why* these are mandatory, not optional). Omit this property *only* from the sample-content package, which normally has no ACL nodes.
 - `wcmio-content-package-maven-plugin` for download/upload
 - `frontend-maven-plugin` for node/npm (same versions as zengarden: `nodeVersion=v24.14.0`, `npmVersion=11.10.1`)
@@ -376,6 +382,7 @@ Key configuration:
 Follow the pattern of `sling-apps/zengarden/zengarden.core/pom.xml`:
 
 ```xml
+<groupId>{GROUP_ID}</groupId>
 <artifactId>{PROJECT_NAME}.core</artifactId>
 <packaging>jar</packaging>
 ```
@@ -389,12 +396,13 @@ Follow the pattern of `sling-apps/zengarden/zengarden.core/pom.xml`:
 Follow `content-packages/zengarden.sample-content/pom.xml`:
 
 ```xml
+<groupId>{GROUP_ID}</groupId>
 <artifactId>{PROJECT_NAME}.sample-content</artifactId>
 <packaging>content-package</packaging>
 ```
 
 - `packageType: content`
-- filter root: `/content/{RT_PREFIX}`
+- Filter root: `{CONTENT_ROOT}`. For the nested default, set `jackrabbit-filter`'s `validRoots` to `/content/{PROJECT_NAME}` (the parent), not the whole sample tree.
 - **Do NOT add `<acHandling>merge_preserve</acHandling>`** unless the package actually contains `_rep_policy.xml` access-control nodes. The filevault `jackrabbit-accesscontrol` validator treats this property as a promise that ACL nodes exist and will error if none are found.
 
 ### 2.3 content-packages/complete Integration
@@ -404,21 +412,21 @@ Add the new artifacts as dependencies and as embedded/subPackages in `content-pa
 ```xml
 <!-- Dependencies -->
 <dependency>
-  <groupId>${project.groupId}</groupId>
+  <groupId>{GROUP_ID}</groupId>
   <artifactId>{PROJECT_NAME}.core</artifactId>
   <version>${project.version}</version>
   <type>jar</type>
   <scope>compile</scope>
 </dependency>
 <dependency>
-  <groupId>${project.groupId}</groupId>
+  <groupId>{GROUP_ID}</groupId>
   <artifactId>{PROJECT_NAME}.ui.apps</artifactId>
   <version>${project.version}</version>
   <type>content-package</type>
   <scope>compile</scope>
 </dependency>
 <dependency>
-  <groupId>${project.groupId}</groupId>
+  <groupId>{GROUP_ID}</groupId>
   <artifactId>{PROJECT_NAME}.sample-content</artifactId>
   <version>${project.version}</version>
   <type>content-package</type>
@@ -427,19 +435,19 @@ Add the new artifacts as dependencies and as embedded/subPackages in `content-pa
 
 <!-- Embeddeds (core bundle) -->
 <embedded>
-  <groupId>${project.groupId}</groupId>
+  <groupId>{GROUP_ID}</groupId>
   <artifactId>{PROJECT_NAME}.core</artifactId>
   <filter>true</filter>
 </embedded>
 
 <!-- SubPackages (ui.apps + sample-content) -->
 <subPackage>
-  <groupId>${project.groupId}</groupId>
+  <groupId>{GROUP_ID}</groupId>
   <artifactId>{PROJECT_NAME}.ui.apps</artifactId>
   <filter>true</filter>
 </subPackage>
 <subPackage>
-  <groupId>${project.groupId}</groupId>
+  <groupId>{GROUP_ID}</groupId>
   <artifactId>{PROJECT_NAME}.sample-content</artifactId>
   <filter>true</filter>
 </subPackage>
@@ -452,7 +460,7 @@ Add the new artifacts as dependencies and as embedded/subPackages in `content-pa
 In `launcher/pom.xml`, add the new homepage path to `<starter.check.paths>`:
 
 ```
-/content/{RT_PREFIX}/home.html
+{CONTENT_ROOT}/home.html
 ```
 
 This is also what drives the IT's automatic sample-content pruning (§2.4.1) — no
@@ -552,7 +560,7 @@ All three registration points are independent and required:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <workspaceFilter version="1.0">
-    <filter root="/content/{RT_PREFIX}" />
+    <filter root="{CONTENT_ROOT}" />
 </workspaceFilter>
 ```
 
@@ -651,7 +659,7 @@ So: "this app doesn't need ACL nodes" is only true for an app that is **never** 
 >
 > **Default assumption: public-facing.** Every project kind in the issue template
 > (Website, Blog, Portfolio, Documentation site, Dashboard) is a public site, and
-> the template has **no field to opt out** of deployment. Unless the issue body
+> the template has **no field to opt out** of deployment. Unless ALF or the issue body
 > explicitly says the app is internal-only / not meant to be deployed, treat it as
 > public-facing and execute this task — do **not** skip it defensively just
 > because §2.0.2 says to stay out of `devops/`; this is the one named exception.
@@ -702,13 +710,12 @@ files — only the surrounding domain differs, and that's already set per-file):
 ```yaml
 # same block appended to EACH of the four files above (only the domain differs,
 # and that's already fixed per-file — do not repeat it here)
-tenants:
-  # ...existing apps...
-  - tenant: {PROJECT_NAME}
-    roles: [ public-cached ]
-    config:
-      contentRoot: {CONTENT_ROOT}
-      appsRoot: {APPS_ROOT}
+# Append to the existing tenants list; do not repeat the tenants key.
+- tenant: {PROJECT_NAME}
+  roles: [ public-cached ]
+  config:
+    contentRoot: {CONTENT_ROOT}
+    appsRoot: {APPS_ROOT}
 ```
 
 **Step 2 — prove it renders (one build covers all four environments):**
@@ -734,8 +741,8 @@ CONGA output directly (Step 2 above) — in **all four** environments, not just
 prod — and tick it in the Appendix A checklist.
 
 **Do not** hand-edit `devops/ansible/roles/webcache/templates/*.conf.j2`,
-`devops/ansible/roles/traefik/templates/*.j2` or the launcher features for the new
-app — CONGA owns them now.
+`devops/ansible/roles/traefik/templates/*.j2` or generated Sling mappings.
+The bundle and ui.apps registrations in §2.4.2 are still required.
 
 **GitOps — the deploy is automatic.** When your tenant change to
 `devops/conga/src/main/environments/**` lands on the deploy branch, the
@@ -793,7 +800,7 @@ These two supertypes contain zero app-specific logic (only a `${resource.path}`-
 
 ```bash
 cp "$SRC"/scripts/bundle.js "$DST"/scripts/bundle.js
-sed -i 's#apps/slingslop/zengarden#apps/{RT_PREFIX}#g; s/Zen Garden/{DISPLAY_NAME}/g' "$DST"/scripts/bundle.js
+sed -i 's#apps/slingslop/zengarden#apps/{RT_PREFIX}#g; s/Zen Garden/{PROJECT_NAME}/g' "$DST"/scripts/bundle.js
 ```
 
 **Tier C — generate fresh (this is where tokens SHOULD go):**
@@ -806,8 +813,10 @@ sed -i 's#apps/slingslop/zengarden#apps/{RT_PREFIX}#g; s/Zen Garden/{DISPLAY_NAM
 **Do NOT copy** `package-lock.json` (npm regenerates it) or `FRONTEND_README.md`
 (write a short fresh one if you want).
 
-**If NOT zen-editable:** skip every `editor.ts` / `editor/` / `css/editor` copy
-above, use the placeholders in §3.2, and omit tiptap deps.
+**If NOT zen-editable:** skip the editor copies, use the placeholder `editor.ts`
+in §3.2 and an empty `src/css/editor/editor.css` for the two-entry build. Omit
+Tiptap dependencies, both editor asset blocks in §5.5, the modal container,
+editing supertypes and edit forms. Check only view and sample properties in §5.8.1.
 
 ### 3.1 Frontend Build Setup
 
@@ -1020,7 +1029,7 @@ Smith must explain:
 
 Sling resolves rendering scripts by `sling:resourceType`. The page rendering chain works like this:
 
-1. **Content node** (e.g. `/content/{RT_PREFIX}/home`) has `sling:resourceType="{RT_PREFIX}/pages/page"`
+1. **Content node** (e.g. `{CONTENT_ROOT}/home`) has `sling:resourceType="{RT_PREFIX}/pages/page"`
 2. **`pages/page/html.html`** delegates to `jcr:content` child (forwarding selectors so a request selector like `.noMinLibs` survives the include):
    ```html
    <sly data-sly-resource="${'jcr:content' @ selectors=request.requestPathInfo.selectors}"/>
@@ -1031,9 +1040,9 @@ Sling resolves rendering scripts by `sling:resourceType`. The page rendering cha
 
 ### 5.1.1 Page wiring — the three mistakes that produce a "Resource dumped by HtmlRenderer" page
 
-If `/content/{RT_PREFIX}/home.html` comes back as a property dump titled **"Resource dumped by HtmlRenderer"** (HTTP **200**, not 500), a script failed to resolve. This is the single most common failure of a scaffolded app, and `mvn install` never catches it. There are three independent causes — check all three:
+If `{CONTENT_ROOT}/home.html` comes back as a property dump titled **"Resource dumped by HtmlRenderer"** (HTTP **200**, not 500), a script failed to resolve. This is the single most common failure of a scaffolded app, and `mvn install` never catches it. There are three independent causes — check all three:
 
-1. **The content *folder* node is missing `sling:resourceType`.** The node at `/content/{RT_PREFIX}/home` (the folder itself — its own `.content.xml`, **not** its `_jcr_content` child) MUST carry `sling:resourceType="{RT_PREFIX}/pages/page"`. A bare `sling:Folder`/`sling:OrderedFolder` with only a `jcr:title` has **no rendering script**, so Sling falls back to the default dumper. The tell-tale in the dump is `Resource type: sling:OrderedFolder` with `Resource super type: -`. **Every** page folder node (home and every sibling page) needs this property — it is what triggers the `pages/page` thin-wrapper that delegates to `jcr:content`.
+1. **The content *folder* node is missing `sling:resourceType`.** The node at `{CONTENT_ROOT}/home` (the folder itself — its own `.content.xml`, **not** its `_jcr_content` child) MUST carry `sling:resourceType="{RT_PREFIX}/pages/page"`. A bare `sling:Folder`/`sling:OrderedFolder` with only a `jcr:title` has **no rendering script**, so Sling falls back to the default dumper. The tell-tale in the dump is `Resource type: sling:OrderedFolder` with `Resource super type: -`. **Every** page folder node (home and every sibling page) needs this property — it is what triggers the `pages/page` thin-wrapper that delegates to `jcr:content`.
 
 2. **The page-body script name must match what `basepage/html.html` includes.** `basepage/html.html` includes a fixed name: `<sly data-sly-include="${'content.html'}" />`. Therefore every page type's body script MUST be named exactly **`content.html`**. Do **not** invent per-page names like `intro.html` or `styleguide-body.html` — HTL will never include them, they become dead files, and the page body renders empty. A page type ships its own `content.html` only when its body differs from the default; otherwise it inherits `basepage/content.html` through `sling:resourceSuperType`.
 
@@ -1045,7 +1054,7 @@ If `/content/{RT_PREFIX}/home.html` comes back as a property dump titled **"Reso
    </sly>
    ```
 
-**Also author pages as flat siblings** under the content root (`/content/{RT_PREFIX}/home`, `/content/{RT_PREFIX}/content-page`, `/content/{RT_PREFIX}/styleguide`), matching the flat URLs your `nav.html`, `footer.html`, and CTAs link to (`/content/{RT_PREFIX}/content-page.html`). Nesting a page under another (`/content/{RT_PREFIX}/home/content-page`) turns every flat link into a 404.
+**Also author pages as flat siblings** under the content root (`{CONTENT_ROOT}/home`, `{CONTENT_ROOT}/content-page`, `{CONTENT_ROOT}/styleguide`), matching the flat URLs your `nav.html`, `footer.html`, and CTAs link to (`{CONTENT_ROOT}/content-page.html`). Nesting a page under another (`{CONTENT_ROOT}/home/content-page`) turns every flat link into a 404.
 
 ### 5.2 Page Types to Create
 
@@ -1097,9 +1106,9 @@ Create from scratch based on ALF's input. Example structure:
 ```html
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${properties.jcr:title @ context='text'}</title>
+<title>${properties['jcr:title'] @ context='text'}</title>
 
-<!--/* Add the .noMinLibs selector (e.g. /content/{RT_PREFIX}/home.noMinLibs.html) for unminified sources.
+<!--/* Add the .noMinLibs selector (e.g. {CONTENT_ROOT}/home.noMinLibs.html) for unminified sources.
        A selector (not a query param) keeps the reverse-proxy cache key clean. */-->
 <sly data-sly-test.noMinLibs="${request.requestPathInfo.selectorString == 'noMinLibs'}">
   <script src="/apps/{RT_PREFIX}/js/public/public-bundle.js"></script>
@@ -1340,7 +1349,7 @@ public class UserIsLoggedIn {
 
 ### 6.1.1 package-info.java
 
-Create `src/main/java/{JAVA_PACKAGE_PATH}/package-info.java` alongside `UserIsLoggedIn.java`:
+Create `src/main/java/{JAVA_PACKAGE_PATH}/package-info.java` in the base package:
 
 ```java
 /**
@@ -1367,13 +1376,13 @@ Create at least three pages.
 **CRITICAL**: Ensure the `sling:resourceType` properties in the content nodes correctly point to the page and component templates created in the `ui.apps` module. The value is a path **relative to `/apps/`** — never include the leading `/apps/` prefix.
 
 - **Correct**: `sling:resourceType="{RT_PREFIX}/pages/page"` — Sling resolves this to `/apps/{RT_PREFIX}/pages/page`
-- **Incorrect**: `sling:resourceType="/apps/{RT_PREFIX}/pages/page"` — the leading `/apps/` makes it an absolute path that Sling will not resolve correctly
-Avoid**: `sling:resourceType="/apps/{RT_PREFIX}/pages/page"` — Sling can resolve the absolute form too, but the `/apps/` prefix is redundant and should be omitted by convention
-To prevent `jackrabbit-nodetypes` validation errors during the build (like `Node 'jcr:content [nt:unstructured]' is not allowed as child of node with types [nt:folder]`), ensure parent folders are defined as `sling:OrderedFolder`. Create a `.content.xml` file in each parent directory (e.g., `/content/{RT_PREFIX}/.content.xml`) with `jcr:primaryType="sling:OrderedFolder"`.
+- **Avoid**: `sling:resourceType="/apps/{RT_PREFIX}/pages/page"` — use the relative form consistently.
+
+To prevent `jackrabbit-nodetypes` validation errors during the build (like `Node 'jcr:content [nt:unstructured]' is not allowed as child of node with types [nt:folder]`), ensure parent folders are defined as `sling:OrderedFolder`. Create a `.content.xml` file in each parent directory (e.g., `{CONTENT_ROOT}/.content.xml`) with `jcr:primaryType="sling:OrderedFolder"`.
 
 Example Structure:
 ```
-/content/{RT_PREFIX}/
+{CONTENT_ROOT}/
   .content.xml                           ← jcr:primaryType="sling:OrderedFolder"
   home/                                    
     .content.xml                           ← resourceType → {RT_PREFIX}/pages/page
@@ -1415,13 +1424,13 @@ Example Structure:
 
 ### 7.2.1 Richtext vs plain-text properties — encode ONLY richtext
 
-A property may hold XML-encoded HTML markup **only if the component consumes it as richtext** — i.e. the view HTL renders it with `@ context='html'` **and** the edit form wires it through the Tiptap pair (`#content-editor` / `#content-hidden`). For those, sample content is encoded HTML on one line:
+A property may hold XML-encoded HTML markup **only if the component consumes it as richtext** — i.e. the view HTL renders it with `@ context='html'` and, if editable, the edit form wires it through the Tiptap pair (`#content-editor` / `#content-hidden`). For those, sample content is encoded HTML on one line:
 
 ```xml
 text="&lt;p&gt;First paragraph.&lt;/p&gt;&lt;p&gt;Second paragraph.&lt;/p&gt;"
 ```
 
-Every **other** property — anything the HTL renders with `context='text'`, `context='attribute'`, or `context='uri'` (headlines, eyebrows, titles, taglines, CTA labels, URLs, and plain `<textarea>` descriptions) — must be a **plain, unescaped string with NO `<p>` wrapper**:
+Every **other** property (headlines, titles, CTA labels, URLs, etc.) must be **plain text with no `<p>` wrapper**. Still escape XML attribute characters as in §7.2.
 
 ```xml
 <!-- CORRECT: plain-text fields -->
@@ -1450,26 +1459,15 @@ If Smith is capable of generating images, create a JPG based on the mood and int
 
 ## 8. Integration into content-packages/complete
 
-The `content-packages/complete/pom.xml` acts as an all-in-one deployment package. By adding the new project's artifacts here, they are automatically:
-1. Picked up by the launcher's feature model (which deploys the complete package)
-2. Available in integration tests
-3. Part of the Docker image
-
-See section 2.3 for the exact POM changes needed.
-
-> **`complete` is NOT the whole story for sample-content.** The composite (production)
-> image is code-only and installs sample-content into the running Sling at deploy time,
-> and the integration tests install a separate, automatically pruned copy — BOTH come
-> from the `sample-content.artifactIds` dependency registered in `launcher/pom.xml`
-> (§2.4.1), NOT from `complete`. Registering the app in `complete` alone only covers
-> the plain-sling `complete` package path; the app's sample content will be **absent
-> in prod AND in the ITs** unless you also register it via §2.4.1.
+Use §2.3 for the manual FileVault aggregate. It does **not** register the app
+with the launcher. Verify the homepage path (§2.4), runtime and IT sample
+content (§2.4.1), and feature-model code registrations (§2.4.2) separately.
 
 ---
 
 ## 9. Validation Phase
 
-After all files are created, run:
+After all files are created, run the full build locally. For a cloud issue, use the repository's `mvn clean install -DskipITs` instead and report integration tests as skipped. Neither command replaces the separate CONGA checks for public apps.
 
 ```bash
 # Run from the workspace root (the directory containing the root pom.xml)
@@ -1483,14 +1481,14 @@ This will:
 4. Build the new sample-content package
 5. Build the complete package (now containing the new artifacts)
 6. Build the launcher (aggregate features, create repository)
-7. Run integration tests (which now check the new content path)
+7. Run integration tests against the new content path unless `-DskipITs` is set
 
 **Fix any build errors before considering the task complete.**
 
-> **A green `mvn install` is necessary but NOT sufficient.** The build validates XML syntax, Maven wiring, and lint \u2014 it does **not** validate that JCR property names match between templates, edit forms, and sample content, nor that anonymous visitors can read the CSS/JS. The most damaging bugs in past runs (empty component bodies, blank CTA buttons, unstyled anonymous pages) all passed `mvn install`. After the build is green, explicitly verify:
-> - **Property-name contract** for every component (\u00a75.8.1) \u2014 grep the three files and confirm the names match.
-> - **Encoding matches context** for every sample-content property (\u00a77.2.1) \u2014 richtext (`context='html'`) is XML-encoded HTML; everything else is plain text with no `<p>`.
-> - **ACL nodes present** (\u00a72.8) \u2014 both `css/_rep_policy.xml` and `js/_rep_policy.xml` exist and `<acHandling>merge_preserve</acHandling>` is set.
+> **A green `mvn install` is necessary but NOT sufficient.** The build validates XML syntax, Maven wiring, and lint — it does **not** validate that JCR property names match between templates, edit forms, and sample content, nor that anonymous visitors can read the CSS/JS. The most damaging bugs in past runs (empty component bodies, blank CTA buttons, unstyled anonymous pages) all passed `mvn install`. After the build is green, explicitly verify:
+> - **Property-name contract** for every component (§5.8.1) — grep the three files and confirm the names match.
+> - **Encoding matches context** for every sample-content property (§7.2.1) — richtext (`context='html'`) is XML-encoded HTML; everything else is plain text with no `<p>`.
+> - **ACL nodes present** (§2.8) — both `css/_rep_policy.xml` and `js/_rep_policy.xml` exist and `<acHandling>merge_preserve</acHandling>` is set.
 
 Common issues to check:
 - Maven artifact names match between pom.xml, complete/pom.xml, and parent modules list
@@ -1510,7 +1508,7 @@ These are issues found in real scaffolding runs that were **not** caught by `mvn
 
 #### 9.1.0 Homepage shows "Resource dumped by HtmlRenderer" (HTTP 200)
 
-**Symptom:** `/content/{RT_PREFIX}/home.html` returns 200 but the body is a JCR property dump titled "Resource dumped by HtmlRenderer" (`Resource type: sling:OrderedFolder`, `Resource super type: -`).
+**Symptom:** `{CONTENT_ROOT}/home.html` returns 200 but the body is a JCR property dump titled "Resource dumped by HtmlRenderer" (`Resource type: sling:OrderedFolder`, `Resource super type: -`).
 
 **Cause:** Script resolution failed. Almost always the page *folder* node is missing `sling:resourceType="{RT_PREFIX}/pages/page"`, or a page-body script is misnamed (`intro.html` instead of `content.html`) so nothing renders. See **§5.1.1** for the three causes and their fixes. Verify by fetching the page as **anonymous** as well — a 200 dump is easy to miss when only spot-checking as admin.
 
@@ -1604,7 +1602,7 @@ cd launcher
 ./launch.sh
 
 ### Open in browser
-http://localhost:8080/content/{RT_PREFIX}/home.html
+http://localhost:8080{CONTENT_ROOT}/home.html
 
 ### Login
 at: http://localhost:8080/
@@ -1667,7 +1665,7 @@ Include the explanation from section 4.1 of this skill — how the hue wheel wor
 
 ### 10.6 ALF's Initial Input
 
-Record the full conversation input in a section:
+Summarise the agreed brief. Do not copy the transcript, raw requirements or private details into the repository.
 
 ```markdown
 ## Project Genesis
@@ -1684,7 +1682,6 @@ This project was created from the following input:
 - **Inspiration:** {value}
 ```
 
-And all the free text inputs from ALF.
 ### 10.7 Architecture Overview
 
 Brief explanation of:
@@ -1703,13 +1700,13 @@ This scaffolding does NOT include:
 - User authentication UI (login/logout pages)
 - Search functionality
 - Form handling
-- Complex component logic (Sling Models beyond UserIsLoggedIn)
+- Complex business logic
 - Asset management / image upload
 - SEO meta tags
 - Sitemap generation
 - Error pages (404, 500)
 - Dark mode (CSS structure supports it, but not implemented)
-- Production deployment configuration
+- Provisioning infrastructure or running a deployment (public apps include CONGA registration)
 
 These should be implemented in focused, smaller iteration steps with specialised agents.
 ```
@@ -1740,7 +1737,7 @@ Existing apps in this mono-repo use a `slingslop.` prefix (artefacts of the refe
 - `{PROJECT_NAME}.ui.apps`
 - `{PROJECT_NAME}.sample-content`
 
-The `groupId` (`org.motorbrot` or ALF's own groupId — see section 1.1) provides the Maven namespace. The `slingslop.` prefix was an accident of the reference implementation and should not propagate.
+The resolved `GROUP_ID` (§1.3) provides the Maven namespace.
 
 ### 11.3 Content Package Plugin Configuration
 
@@ -1751,7 +1748,7 @@ The `wcmio-content-package-maven-plugin` is configured in the parent POM pluginM
 The launcher's feature model at `launcher/src/main/features/launcher.json` controls
 what bundles and content-packages are deployed to the Sling instance at runtime
 (local launch, Docker image, and integration tests). **Every new app MUST be
-registered here — forgetting this step passes `mvn install` but misses the app
+registered here** with both entries from §2.4.2.
 
 ### 11.5 RepoinIt
 
@@ -1789,7 +1786,7 @@ Use this checklist to verify completeness:
 - [ ] Frontend: `package.json`, `tsconfig.json`, `eslint.config.js`, `.prettierrc`, `.prettierignore`
 - [ ] Frontend: `scripts/bundle.js`
 - [ ] Frontend: `src/typescript/editor.ts`, `public.ts` (+ editor/ submodules if zen-editable)
-- [ ] Frontend: `src/css/editor/editor.css` + partials
+- [ ] Frontend: `src/css/editor/editor.css` (placeholder unless zen-editable) + partials if zen-editable
 - [ ] Frontend: `src/css/public/public.css` + partials (THE CREATIVE PART)
 - [ ] `content-packages/{PROJECT_NAME}.sample-content/pom.xml`
 - [ ] `content-packages/{PROJECT_NAME}.sample-content/content-upload.sh` (executable)
@@ -1803,18 +1800,14 @@ Use this checklist to verify completeness:
       `appsRoot` set explicitly whenever it isn't literally `/apps/slingslop/<tenant>`.
       **Not covered by `mvn install`** — verify separately with
       `mvn -q -f devops/conga/pom.xml clean package` and confirm
-      `webcache/{PROJECT_NAME}.conf` + `traefik/dynamic/router-{PROJECT_NAME}.yml`
-      appear under `devops/conga/target/configuration/prod-motorbrot/vps1/`
-      **and** under `local-webcache/localhost/` + `local-full/localhost/`
-      (`local-plain/localhost/` only gets the `slingmappings/` mapping, no webcache).
+      the environment-specific outputs listed in §2.9 Step 2.
       Skip **only** if the app is explicitly internal/non-deployed.
 - [ ] `mvn install` succeeds
 
 ## Appendix B: What NOT to Do
 
 - **Never** use `slingslop` in the new project's own namespace, resourceTypes, or display names
-- **Never** copy the zengarden's CSS (those are 20-year-old third-party styles)
-- **Never** copy HTML from zengarden — all markup must be fresh, based on ALF's input
+- **Never** copy zengarden's public CSS or page markup. Copy only the editor CSS and HTL specified in §3.0.
 - **Never** reference `slingslop/zengarden/*` resourceTypes from the new project
 - **Never** create a JavaScript solution when CSS can do it
 - **Never** include tiptap/modal code if ALF chose non-editable
